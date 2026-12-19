@@ -328,6 +328,7 @@ header {
 .website-spread-8 .bg-num-depth { top: 48%; left: 56%; font-size: 21rem; }
 .website-spread-9 .bg-num-depth { top: 52%; left: 38%; font-size: 21rem; }
 .website-spread-10 .bg-num-depth { top: 48%; left: 56%; font-size: 21rem; }
+.website-spread-park .bg-num-depth { top: 48%; left: 56%; font-size: 21rem; }
 
 /* Grid Layouts with Intentional Editorial Proportions */
 .website-spread-grid {
@@ -418,6 +419,14 @@ header {
     gap: 5rem;
 }
 .website-spread-10 .website-info-box { max-width: 480px; }
+
+/* Spread 01 (Top): United Park Group Industrial Engineering (Info Left / Mockup Right in RTL) */
+.website-spread-park { padding: 5rem 0; }
+.website-spread-park .website-spread-grid {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 5rem;
+}
+.website-spread-park .website-info-box { max-width: 480px; }
 
 /* Project Information Alignment & Spacing */
 .website-info-box {
