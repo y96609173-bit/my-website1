@@ -167,6 +167,17 @@ header {
     color: var(--text-primary);
 }
 
+/* Medium screens (small laptops, tablets landscape): tighten nav so it doesn't collide with the brand */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .nav-links { gap: 1.6rem; }
+    .nav-links a { font-size: 0.82rem; }
+    .brand-title { gap: 0.75rem; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+    .brand-number { display: none; }
+    .nav-links { gap: 1.2rem; }
+}
+
 .nav-toggle {
     display: none;
     background: none;
@@ -2277,10 +2288,15 @@ body.loading {
     will-change: opacity, transform !important;
 }
 
-.preloader.loaded .preloader-content,
-.preloader.loaded .preloader-tagline {
+.preloader.loaded .preloader-content {
     opacity: 0 !important;
     transform: translateY(-20px) !important;
+}
+
+/* Keep the tagline centered while it fades (don't drop its translateX) */
+.preloader.loaded .preloader-tagline {
+    opacity: 0 !important;
+    transform: translate(-50%, -20px) !important;
 }
 
 .preloader-title {

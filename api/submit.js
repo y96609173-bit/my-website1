@@ -1,15 +1,21 @@
 // Vercel Serverless Function: api/submit.js
 // Handles secure project brief submission, server-side validation, XSS sanitization, and spam honeypot filters.
 
-function sanitize(str) {
+// Clean plain-text input: trim and cap the length. Used for validation,
+// Discord and Telegram, which show text as-is (no HTML).
+function clean(str, maxLen = 200) {
     if (typeof str !== 'string') return '';
-    return str
+    return str.trim().slice(0, maxLen);
+}
+
+// Escape for HTML output (email body only).
+function escapeHtml(str) {
+    return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;')
-        .trim();
+        .replace(/'/g, '&#x27;');
 }
 
 module.exports = async (req, res) => {
@@ -52,15 +58,15 @@ module.exports = async (req, res) => {
         const rawContact = body.contactMethod || 'WhatsApp';
 
         const data = {
-            fullName: sanitize(rawName),
-            phoneNumber: sanitize(rawPhone),
-            emailAddress: sanitize(rawEmail),
-            companyName: sanitize(rawCompany),
-            requestedService: sanitize(rawService),
-            projectDesc: sanitize(rawDesc),
-            projectBudget: sanitize(rawBudget),
-            projectTimeline: sanitize(rawTimeline),
-            contactMethod: sanitize(rawContact)
+            fullName: clean(rawName, 100),
+            phoneNumber: clean(rawPhone, 20),
+            emailAddress: clean(rawEmail, 150),
+            companyName: clean(rawCompany, 150),
+            requestedService: clean(rawService, 100),
+            projectDesc: clean(rawDesc, 1000),
+            projectBudget: clean(rawBudget, 100),
+            projectTimeline: clean(rawTimeline, 100),
+            contactMethod: clean(rawContact, 50)
         };
 
         // 3. Server-side Validation
@@ -123,6 +129,7 @@ module.exports = async (req, res) => {
             try {
                 const payload = {
                     username: "Brief Studio Notification",
+                    allowed_mentions: { parse: [] }, // never ping @everyone from user text
                     avatar_url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
                     embeds: [{
                         title: "💼 طلب مشروع جديد (New Project Inquiry)",
@@ -163,16 +170,17 @@ module.exports = async (req, res) => {
         // --- NOTIFICATION METHOD B: TELEGRAM BOT ---
         if (!sentNotification && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
             try {
-                const message = `💼 *طلب مشروع جديد (New Project Inquiry)*\n\n` +
-                                `*الاسم:* ${data.fullName}\n` +
-                                `*الجوال:* ${data.phoneNumber}\n` +
-                                `*البريد:* ${data.emailAddress || "غير متوفر"}\n` +
-                                `*المشروع:* ${data.companyName || "غير متوفر"}\n` +
-                                `*الخدمة:* ${data.requestedService}\n` +
-                                `*الميزانية:* ${data.projectBudget}\n` +
-                                `*الوقت:* ${data.projectTimeline}\n` +
-                                `*التواصل المفضل:* ${data.contactMethod}\n\n` +
-                                `*نبذة عن المشروع:*\n${data.projectDesc}`;
+                // Plain text (no parse_mode) so symbols like * or _ in user input can't break the message.
+                const message = `💼 طلب مشروع جديد (New Project Inquiry)\n\n` +
+                                `الاسم: ${data.fullName}\n` +
+                                `الجوال: ${data.phoneNumber}\n` +
+                                `البريد: ${data.emailAddress || "غير متوفر"}\n` +
+                                `المشروع: ${data.companyName || "غير متوفر"}\n` +
+                                `الخدمة: ${data.requestedService}\n` +
+                                `الميزانية: ${data.projectBudget}\n` +
+                                `الوقت: ${data.projectTimeline}\n` +
+                                `التواصل المفضل: ${data.contactMethod}\n\n` +
+                                `نبذة عن المشروع:\n${data.projectDesc}`;
 
                 const url = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
                 const response = await fetch(url, {
@@ -180,8 +188,7 @@ module.exports = async (req, res) => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         chat_id: process.env.TELEGRAM_CHAT_ID,
-                        text: message,
-                        parse_mode: 'Markdown'
+                        text: message
                     })
                 });
 
@@ -210,6 +217,7 @@ module.exports = async (req, res) => {
                     }
                 });
 
+                const h = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, escapeHtml(v)]));
                 const mailOptions = {
                     from: `"Brief Studio System" <${process.env.SMTP_USER}>`,
                     to: process.env.TO_EMAIL || process.env.SMTP_USER,
@@ -218,18 +226,18 @@ module.exports = async (req, res) => {
                         <div style="direction: rtl; text-align: right; font-family: sans-serif; padding: 20px; line-height: 1.6;">
                             <h2 style="border-bottom: 2px solid #A8842C; padding-bottom: 10px; color: #111;">💼 طلب مشروع جديد (Project Brief)</h2>
                             <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold; width: 180px;">الاسم الكامل:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.fullName}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">رقم الجوال:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.phoneNumber}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">البريد الإلكتروني:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.emailAddress || "غير متوفر"}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">اسم الشركة / المشروع:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.companyName || "غير متوفر"}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الخدمة المطلوبة:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.requestedService}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الميزانية التقريبية:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.projectBudget}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الوقت المفضل للبدء:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.projectTimeline}</td></tr>
-                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">طريقة التواصل المفضلة:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data.contactMethod}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold; width: 180px;">الاسم الكامل:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.fullName}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">رقم الجوال:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.phoneNumber}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">البريد الإلكتروني:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.emailAddress || "غير متوفر"}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">اسم الشركة / المشروع:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.companyName || "غير متوفر"}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الخدمة المطلوبة:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.requestedService}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الميزانية التقريبية:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.projectBudget}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">الوقت المفضل للبدء:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.projectTimeline}</td></tr>
+                                <tr><td style="padding: 8px; border-bottom: 1px solid #ddd; font-weight: bold;">طريقة التواصل المفضلة:</td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${h.contactMethod}</td></tr>
                             </table>
                             <h3 style="margin-top: 20px; color: #111;">نبذة عن المشروع:</h3>
                             <div style="background-color: #f7f6f2; padding: 15px; border-radius: 4px; border: 1px solid #eee;">
-                                ${data.projectDesc.replace(/\n/g, '<br>')}
+                                ${h.projectDesc.replace(/\n/g, '<br>')}
                             </div>
                         </div>
                     `
@@ -244,6 +252,16 @@ module.exports = async (req, res) => {
         }
 
         // 4. Send Response
+        // If no channel delivered the brief, tell the visitor instead of showing a false success.
+        if (!sentNotification) {
+            console.error('Brief not delivered: no notification channel succeeded or none is configured.');
+            res.status(502).json({
+                success: false,
+                message: 'تعذّر إرسال طلبك حالياً. يرجى المحاولة لاحقاً أو التواصل معنا مباشرة عبر واتساب.'
+            });
+            return;
+        }
+
         res.status(200).json({
             success: true,
             message: 'Inquiry processed successfully.',
