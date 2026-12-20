@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const sectionTop = section.offsetTop;
             if (window.scrollY >= (sectionTop - 200)) {
                 current = section.getAttribute('id');
-                currentNum = `0${index + 1}`;
+                currentNum = String(index + 1).padStart(2, '0');
             }
         });
 
@@ -85,7 +85,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Cinematic Exhibition Reveals (Mask & Soft Translate Reveal)
-    const revealElements = document.querySelectorAll('.statement-title, .manifesto-quote, .manifesto-body, .marks-header, .mark-exhibit, .process-step, .philosophy-header, .philosophy-row, .brief-title, .brief-subtitle, .brief-form');
+    const revealElements = document.querySelectorAll('.statement-title, .manifesto-quote, .manifesto-body, .about-body, .about-stats, .marks-header, .mark-exhibit, .services-header, .service-item, .process-step, .philosophy-header, .philosophy-row, .brief-title, .brief-subtitle, .brief-form');
+
+    // 2.5 Project filter (المواقع المختارة)
+    const filterButtons = document.querySelectorAll('.project-filter button');
+    const projectSpreads = document.querySelectorAll('.website-spread[data-category]');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const f = btn.dataset.filter;
+            filterButtons.forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            projectSpreads.forEach(s => {
+                s.classList.toggle('is-filtered-out', f !== 'all' && s.dataset.category !== f);
+            });
+        });
+    });
     
     revealElements.forEach(el => {
         el.style.opacity = '0';

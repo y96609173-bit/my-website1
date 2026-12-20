@@ -2393,3 +2393,189 @@ body.loading {
         letter-spacing: 0.2em !important;
     }
 }
+
+
+/* ==========================================================================
+   ABOUT (من أنا) — text & numbers
+   ========================================================================== */
+.about-section {
+    padding: 10rem 0 8rem 0;
+    border-bottom: 1px solid var(--border-grid);
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 6rem;
+    align-items: flex-start;
+}
+.about-label { position: sticky; top: 120px; }
+.about-title { font-size: 3rem; margin-bottom: 2rem; }
+.about-lead {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 1.75rem;
+    max-width: 760px;
+}
+.about-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    max-width: 700px;
+}
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 6rem;
+    border-top: 1px solid var(--border-strong);
+}
+.about-stat {
+    padding: 2.25rem 1.5rem 0 1.5rem;
+    border-left: 1px solid var(--border-grid);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.about-stat:last-child { border-left: none; }
+.about-stat:first-child { padding-right: 0; }
+.about-stat-num {
+    font-family: var(--font-english);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+.about-stat-label { font-size: 0.95rem; color: var(--text-secondary); }
+
+/* ==========================================================================
+   SERVICES (الخدمات)
+   ========================================================================== */
+.services-section {
+    padding: 10rem 0 8rem 0;
+    border-top: 1px solid var(--border-grid);
+}
+.services-header { max-width: 640px; }
+.services-header h2 { font-size: 3rem; margin: 1rem 0 1.25rem; }
+.services-header p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; }
+.services-list { margin-top: 5rem; border-top: 1px solid var(--border-strong); }
+.service-item {
+    display: grid;
+    grid-template-columns: 80px 1.2fr 1fr;
+    gap: 3rem;
+    padding: 2.75rem 0;
+    border-bottom: 1px solid var(--border-grid);
+    align-items: start;
+    transition: background-color 0.5s ease;
+}
+.service-num {
+    font-family: var(--font-english);
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    letter-spacing: 0.15em;
+    padding-top: 0.5rem;
+}
+.service-main h3 { font-size: 1.7rem; margin-bottom: 0.9rem; }
+.service-main p { color: var(--text-secondary); font-size: 1rem; line-height: 1.8; max-width: 520px; }
+.service-deliverables { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; padding-top: 0.5rem; }
+.service-deliverables li {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    padding-right: 1.4rem;
+    position: relative;
+}
+.service-deliverables li::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0.75em;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--accent-color);
+}
+.services-cta { margin-top: 3.5rem; }
+
+/* ==========================================================================
+   PROJECT FILTER (فلتر المشاريع)
+   ========================================================================== */
+.project-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.75rem;
+}
+.project-filter button {
+    font-family: var(--font-arabic);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.55rem 1.25rem;
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.project-filter button span {
+    font-family: var(--font-english);
+    font-size: 0.75rem;
+    margin-right: 0.4rem;
+    opacity: 0.6;
+}
+.project-filter button:hover { color: var(--text-primary); border-color: var(--text-primary); }
+.project-filter button.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+.website-spread.is-filtered-out { display: none !important; }
+
+/* ==========================================================================
+   FLOATING WHATSAPP BUTTON
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    left: 1.75rem;
+    bottom: 1.75rem;
+    z-index: 900;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px -12px rgba(17, 17, 17, 0.55);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+.whatsapp-float svg { width: 26px; height: 26px; fill: currentColor; }
+.whatsapp-float:hover { transform: translateY(-3px); background: var(--accent-color); }
+body.loading .whatsapp-float { opacity: 0; pointer-events: none; }
+
+@media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-label { position: static; }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    .about-stat { padding: 2rem 1.25rem; border-bottom: 1px solid var(--border-grid); }
+    .about-stat:nth-child(2n) { border-left: none; }
+    .about-stat:nth-child(2n+1) { padding-right: 0; }
+    .service-item { grid-template-columns: 60px 1fr; }
+    .service-deliverables { grid-column: 2; }
+}
+
+@media (max-width: 768px) {
+    .about-section, .services-section { padding: 6rem 0 5rem 0; }
+    .about-title, .services-header h2 { font-size: 2.3rem; }
+    .about-lead { font-size: 1.3rem; }
+    .about-stats { margin-top: 3.5rem; }
+    .about-stat-num { font-size: 2.2rem; white-space: nowrap; }
+    .about-stat:last-child .about-stat-num { font-size: 1.8rem; }
+    .services-list { margin-top: 3rem; }
+    .service-item { grid-template-columns: 1fr; gap: 1rem; padding: 2.25rem 0; }
+    .service-deliverables { grid-column: auto; }
+    .service-main h3 { font-size: 1.45rem; }
+    .project-filter { gap: 0.5rem; }
+    .project-filter button { font-size: 0.85rem; padding: 0.5rem 1rem; }
+    .whatsapp-float { left: 1.1rem; bottom: 1.1rem; width: 52px; height: 52px; }
+}
