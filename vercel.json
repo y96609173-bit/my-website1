@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/admin", "destination": "https://studio-os-admin.vercel.app/admin" },
+    { "source": "/admin/:path*", "destination": "https://studio-os-admin.vercel.app/admin/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}
