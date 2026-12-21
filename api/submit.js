@@ -104,6 +104,58 @@ module.exports = async (req, res) => {
 
         let sentNotification = false;
 
+        // --- SAVE TO STUDIO OS (client manager) AS A NEW LEAD ---
+        // Server-side only: the secret key lives in Vercel env vars and never reaches the browser.
+        const sbUrl = (process.env.STUDIO_SUPABASE_URL || '').replace(/\/+$/, '');
+        const sbKey = process.env.STUDIO_SUPABASE_SECRET_KEY;
+        if (sbUrl && sbKey) {
+            try {
+                const notes = [
+                    'طلب من فورم "ابدأ مشروعك" في معرض الأعمال.',
+                    '',
+                    'نبذة عن المشروع:',
+                    data.projectDesc,
+                    '',
+                    `الميزانية التقريبية: ${data.projectBudget}`,
+                    `الوقت المفضل للبدء: ${data.projectTimeline}`,
+                    `طريقة التواصل المفضلة: ${data.contactMethod}`
+                ].join('\n');
+
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'apikey': sbKey,
+                    'Prefer': 'return=minimal'
+                };
+                // Legacy JWT keys (eyJ...) also go in Authorization; new sb_secret_ keys use apikey only
+                if (sbKey.startsWith('eyJ')) headers['Authorization'] = `Bearer ${sbKey}`;
+
+                const response = await fetch(`${sbUrl}/rest/v1/leads`, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        name: data.fullName,
+                        company: data.companyName || null,
+                        email: data.emailAddress || '',
+                        phone: data.phoneNumber,
+                        service_requested: data.requestedService,
+                        estimated_value: 0,
+                        source: 'website',
+                        stage: 'new',
+                        notes
+                    })
+                });
+
+                if (response.ok) {
+                    sentNotification = true;
+                    console.log('Lead saved to STUDIO OS.');
+                } else {
+                    console.error('STUDIO OS lead insert returned status:', response.status, await response.text());
+                }
+            } catch (err) {
+                console.error('Error saving lead to STUDIO OS:', err);
+            }
+        }
+
         // --- NOTIFICATION METHOD: n8n WEBHOOK ---
         if (process.env.N8N_WEBHOOK_URL) {
             try {
