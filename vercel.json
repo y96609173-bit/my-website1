@@ -1,7 +1,7 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "https://studio-os-admin.vercel.app/admin" },
-    { "source": "/admin/:path*", "destination": "https://studio-os-admin.vercel.app/admin/:path*" }
+    { "source": "/admin", "destination": "https://studio-os-admin-ten.vercel.app/admin" },
+    { "source": "/admin/:path*", "destination": "https://studio-os-admin-ten.vercel.app/admin/:path*" }
   ],
   "headers": [
     {
