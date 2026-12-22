@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/admin/", "destination": "/admin", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/admin", "destination": "https://studio-os-admin-ten.vercel.app/admin" },
     { "source": "/admin/:path*", "destination": "https://studio-os-admin-ten.vercel.app/admin/:path*" }
