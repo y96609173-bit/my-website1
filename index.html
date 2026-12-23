@@ -38,7 +38,7 @@
         "image": "https://yousefbatyah.vercel.app/assets/brand/og-image.jpg",
         "telephone": "+966583662379",
         "areaServed": "SA",
-        "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Jeddah", "addressCountry": "SA" },
         "sameAs": ["https://instagram.com/yousef.baty", "https://www.tiktok.com/@yousefbaty"],
         "knowsAbout": ["تصميم المواقع", "تطوير المواقع", "الهوية البصرية", "تصميم الشعارات", "UX/UI"]
     }
@@ -86,27 +86,31 @@
         </div>
     </header>
 
-    <!-- 1. Opening Scene (Refined Apple/Linear/Stripe Studio Tone) -->
-    <section id="opening" class="opening-scene">
-        <div class="container">
+    <!-- 1. Opening Scene — 3D clip (wireframe to finished site) with the offer on top -->
+    <section id="opening" class="opening-scene hero3d">
+        <div class="hero3d-media" aria-hidden="true">
+            <video class="hero3d-video" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-3d-poster.jpg">
+                <source src="assets/hero/hero-3d.webm" type="video/webm">
+                <source src="assets/hero/hero-3d.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="container hero3d-inner">
             <div class="opening-meta">
-                <span class="mono-tag">INTRODUCTION / 01</span>
-                <span class="mono-tag">RIYADH — DUBAI</span>
+                <span class="mono-tag">WEB &amp; BRAND DESIGN / 01</span>
+                <span class="mono-tag">JEDDAH — SAUDI ARABIA</span>
             </div>
-            
-            <h1 class="statement-title">
-                تجارب رقمية تُبنى بقصد. <br>
-                حيث تلتقي الاستراتيجية <span class="accent-word">مع التنفيذ البصري الفائق.</span>
-            </h1>
-
-            <div class="opening-footer">
-                <div>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary); max-width: 500px; line-height: 1.7;">
-                        كل مشروع ننجزه يدمج بين البحث المستفيض، التفكير التفاعلي (UX)، الهندسة البصرية (UI)، والأداء البرمجي الفائق لخلق مواقع إلكترونية عصرية تترك انطباعاً استثنائياً.
-                    </p>
+            <div class="hero3d-copy">
+                <h1 class="statement-title hero3d-title">
+                    حضور رقمي<br>
+                    <span class="accent-word">يليق بمستوى عملك.</span>
+                </h1>
+                <p class="hero3d-lead">مواقع إلكترونية وهويات بصرية للشركات والمكاتب، من أول مخطط حتى يوم الإطلاق.</p>
+                <div class="hero3d-actions">
+                    <a href="#pricing" class="hero3d-btn hero3d-btn-dark">شوف الباقات والأسعار <span>&larr;</span></a>
+                    <a href="https://wa.me/966583662379" data-wa="عندي مشروع وأبغى أتكلم معك عنه" class="hero3d-btn">اكتب لي على الواتساب</a>
                 </div>
-                <div class="mono-tag">SCROLL TO EXPLORE PROJECTS ↓</div>
             </div>
+            <div class="mono-tag hero3d-scroll">SCROLL ↓</div>
         </div>
     </section>
 
