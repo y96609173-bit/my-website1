@@ -2788,3 +2788,53 @@ body.loading .whatsapp-float { opacity: 0; pointer-events: none; }
     .tools-row { grid-template-columns: 1fr; gap: 1rem; }
 }
 .pricing-title .accent-word { color: var(--accent-color); font-weight: 300; }
+
+/* Pricing on the homepage */
+.pricing-home { padding: 10rem 0 0 0; border-top: 1px solid var(--border-grid); }
+.pricing-home .pricing-index { margin-top: 3.5rem; }
+.pricing-block { padding: 6rem 0; border-top: 1px solid var(--border-grid); }
+.pricing-home .pricing-block:first-of-type { margin-top: 4rem; }
+.pricing-block .service-num { padding-top: 0.6rem; }
+
+/* Tools: moving logo rows */
+.tools-row { grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
+.tools-marquee {
+    overflow: hidden;
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.tools-track { display: flex; width: max-content; }
+.tools-group { display: flex; gap: 0.75rem; padding-right: 0.75rem; }
+.tools-marquee.is-running .tools-track { animation: tools-scroll 30s linear infinite; }
+.tools-marquee.is-reverse.is-running .tools-track { animation-direction: reverse; }
+.tools-marquee:hover .tools-track { animation-play-state: paused; }
+.tools-marquee.is-static { -webkit-mask-image: none; mask-image: none; }
+.tools-marquee.is-static .tools-group { flex-wrap: wrap; }
+@keyframes tools-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+    font-family: var(--font-english);
+    font-size: 0.98rem;
+    font-weight: 500;
+    padding: 0.8rem 1.3rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color 0.3s ease;
+}
+.tool img { width: 22px; height: 22px; display: block; }
+.tool:hover { border-color: var(--accent-color); }
+@media (prefers-reduced-motion: reduce) {
+    .tools-marquee .tools-track { animation: none !important; }
+}
+@media (max-width: 768px) {
+    .pricing-home { padding: 6rem 0 0 0; }
+    .pricing-block { padding: 4.5rem 0; }
+    .pricing-home .pricing-block:first-of-type { margin-top: 3rem; }
+    .tools-row { grid-template-columns: 1fr; }
+    .tool { font-size: 0.9rem; padding: 0.65rem 1rem; }
+}
