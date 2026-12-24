@@ -68,6 +68,7 @@ def head(title, desc, url, og_type, ld):
     <meta name="twitter:image" content="{BASE}/assets/brand/og-image.jpg">
     <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/track.js"></script>
     <link rel="stylesheet" href="/index.css">
     <link rel="stylesheet" href="/blog/blog.css">
     <script type="application/ld+json">
