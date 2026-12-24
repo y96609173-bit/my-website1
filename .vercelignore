@@ -1,3 +1,5 @@
 blog/_build.py
 blog/posts.json
 blog/drafts/
+services/_build.py
+services/services.json

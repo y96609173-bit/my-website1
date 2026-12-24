@@ -1,0 +1,90 @@
+"""Builds service landing pages from services.json. Run: python services/_build.py"""
+import importlib.util, json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("blogbuild", ROOT / "blog" / "_build.py")
+b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+BASE, WA, esc = b.BASE, b.WA, b.esc
+SVC = ROOT / "services"
+
+def page(s, all_s):
+    url = f"{BASE}/services/{s['slug']}.html"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "name": s["h1"], "serviceType": s["service"], "description": s["description"], "url": url,
+         "areaServed": [{"@type": "City", "name": "Jeddah"}, {"@type": "Country", "name": "SA"}],
+         "provider": {"@type": "ProfessionalService", "name": "يوسف باعطية", "url": BASE + "/", "telephone": "+966583662379",
+                      "address": {"@type": "PostalAddress", "addressLocality": "Jeddah", "addressCountry": "SA"}},
+         "offers": [{"@type": "Offer", "name": n, "description": d, "priceCurrency": "SAR",
+                     "priceSpecification": {"@type": "PriceSpecification", "minPrice": int(p.replace(",", "")), "priceCurrency": "SAR"}} for n, d, p in s["plans"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "يوسف باعطية", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "الخدمات", "item": BASE + "/#services"},
+            {"@type": "ListItem", "position": 3, "name": s["h1"], "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in s["faq"]]}]}
+    msg = f"السلام عليكم، أبغى {s['service']}"
+    wa = f"{WA}?text={msg}"
+    points = "".join(f"<li>{esc(p)}</li>" for p in s["points"])
+    plans = "".join(f"<tr><td><strong>{esc(n)}</strong></td><td>{esc(d)}</td><td>{p} ر.س</td></tr>" for n, d, p in s["plans"])
+    work = "".join(f'<a class="blog-card" href="{h}"><span class="blog-meta">CASE STUDY</span><h2>{esc(l)}</h2><span class="blog-more">شوف دراسة الحالة &larr;</span></a>' for l, h in s["work"])
+    faq = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{esc(f['a'])}</p></details>" for f in s["faq"])
+    blog = "".join(f'<li><a href="{h}">{esc(l)}</a></li>' for l, h in s["blog"])
+    other = "".join(f'<li><a href="/services/{o["slug"]}.html">{esc(o["h1"])}</a></li>' for o in all_s if o["slug"] != s["slug"])
+    return f"""{b.head(s['seo_title'], s['description'], url, 'website', ld)}
+<body>
+{b.HEADER}
+    <main class="blog-page">
+        <div class="container">
+            <article class="article">
+                <div class="article-head">
+                    <span class="blog-meta">SERVICE / {esc(s['slug'].replace('-', ' ').upper())}</span>
+                    <h1>{esc(s['h1'])}</h1>
+                    <p class="lead">{esc(s['lead'])}</p>
+                </div>
+                <div class="article-body">
+                    <aside class="article-cta" style="margin-top:0">
+                        <h2>اطلب عرض سعر</h2>
+                        <p>اكتب لي على الواتساب عن نشاطك، وأرد عليك بالخطوات والسعر مكتوب قبل ما نبدأ.</p>
+                        <a href="{esc(wa)}" target="_blank" rel="noopener">راسلني على الواتساب &larr;</a>
+                    </aside>
+                    <h2>وش تستلم</h2>
+                    <ul>{points}</ul>
+                    <h2>أعمال حقيقية من تصميمي</h2>
+                </div>
+                <section class="blog-list">{work}</section>
+                <div class="article-body">
+                    <h2>الأسعار</h2>
+                    <p>كل الأسعار "ابتداءً من"، والسعر النهائي يتحدد حسب احتياجك. التفاصيل الكاملة في <a href="/#pricing">صفحة الباقات</a>.</p>
+                    <table><thead><tr><th>الباقة</th><th>وش فيها</th><th>ابتداءً من</th></tr></thead><tbody>{plans}</tbody></table>
+                    <h2>كيف نشتغل</h2>
+                    <ol><li><strong>نتكلم عن مشروعك</strong> على الواتساب: نشاطك، جمهورك، ووش تبي من الموقع أو الهوية.</li><li><strong>عرض سعر مكتوب</strong> فيه الصفحات والمدة وجولات التعديل.</li><li><strong>التصميم</strong>: أشاركك الشكل وتعطيني ملاحظاتك.</li><li><strong>التطوير والتسليم</strong>: موقع سريع ومجرب على الجوال، باسمك.</li></ol>
+                    <section class="faq"><h2>أسئلة شائعة</h2>{faq}</section>
+                    <section class="related"><h2>اقرأ أكثر</h2><ul>{blog}</ul></section>
+                    <section class="related"><h2>خدمات ثانية</h2><ul>{other}</ul></section>
+                </div>
+                <aside class="article-cta">
+                    <h2>جاهز نبدأ؟</h2>
+                    <p>رسالة وحدة على الواتساب تكفي، وما فيه أي التزام قبل ما تشوف عرض السعر.</p>
+                    <a href="{esc(wa)}" target="_blank" rel="noopener">راسلني على الواتساب &larr;</a>
+                </aside>
+            </article>
+        </div>
+    </main>
+{b.FOOTER}
+</body>
+</html>
+"""
+
+def main():
+    svcs = json.loads((SVC / "services.json").read_text(encoding="utf-8"))
+    for s in svcs:
+        (SVC / f"{s['slug']}.html").write_text(page(s, svcs), encoding="utf-8")
+    sm = ROOT / "sitemap.xml"
+    lines = [l for l in sm.read_text(encoding="utf-8").splitlines() if "/services/" not in l and "</urlset>" not in l]
+    for s in svcs:
+        lines.append(f"  <url><loc>{BASE}/services/{s['slug']}.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>")
+    lines.append("</urlset>")
+    sm.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"built {len(svcs)} service pages")
+
+if __name__ == "__main__":
+    main()
