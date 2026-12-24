@@ -1,89 +1,56 @@
-/* Index of works: sticky preview follows the hovered / focused row, and the sector filter. */
+/* Bento works grid: tile colour from each screenshot, reveal on scroll, sector filter. */
 (function () {
-    const index = document.querySelector('.works-index');
-    if (!index) return;
-    const rows = Array.from(index.querySelectorAll('.work-row'));
-    const imgs = Array.from(index.querySelectorAll('.works-preview-img'));
-    const num = index.querySelector('.works-preview-num');
-    const addr = index.querySelector('.works-preview-addr');
-    const desc = index.querySelector('.works-preview-desc');
-    const tags = index.querySelector('.works-preview-tags');
-    let current = -1;
-    let front = 0;
+    const grid = document.querySelector('.bento');
+    if (!grid) return;
+    const tiles = Array.from(grid.querySelectorAll('.bento-tile'));
+    const projects = tiles.filter(t => t.tagName === 'A');
 
-    // warm the cache so swaps are instant
-    const warm = () => rows.forEach(r => { const i = new Image(); i.src = r.querySelector('.work-link').dataset.img; });
-    if ('requestIdleCallback' in window) requestIdleCallback(warm); else setTimeout(warm, 1500);
-
-    let token = 0;
-    function show(row) {
-        const i = rows.indexOf(row);
-        if (i === current || i < 0) return;
-        current = i;
-        const my = ++token;
-        rows.forEach(r => r.classList.toggle('is-active', r === row));
-        const link = row.querySelector('.work-link');
-        num.textContent = row.querySelector('.work-num').textContent;
-        addr.textContent = link.dataset.addr || '';
-        desc.textContent = link.dataset.desc || '';
-        tags.textContent = link.dataset.tags || '';
-
-        // load into a detached image first, then swap: the plate never shows a stale picture
-        const pre = new Image();
-        pre.src = link.dataset.img;
-        const swap = () => {
-            if (my !== token) return; // a newer row was chosen meanwhile
-            const back = 1 - front;
-            const el = imgs[back];
-            el.src = pre.src;
-            el.alt = link.dataset.alt || '';
-            const reveal = () => {
-                if (my !== token) return;
-                if (pre.naturalWidth) el.parentElement.style.aspectRatio = pre.naturalWidth + ' / ' + pre.naturalHeight;
-                el.classList.add('is-active');
-                imgs[front].classList.remove('is-active');
-                front = back;
-            };
-            (el.decode ? el.decode() : Promise.resolve()).then(reveal, reveal);
-        };
-        (pre.decode ? pre.decode() : Promise.resolve()).then(swap, swap);
+    // colour each tile from its own screenshot: deep tone for dark shots, soft pastel for light ones
+    function paint(tile, img) {
+        try {
+            const c = document.createElement('canvas'); c.width = 32; c.height = 20;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.drawImage(img, 0, 0, 32, 20);
+            const d = x.getImageData(0, 0, 32, 20).data;
+            let r = 0, g = 0, b = 0, n = 0;
+            for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+            r /= n; g /= n; b /= n;
+            const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+            if (lum > 0.62) { // light site: pastel tint over bone
+                const m = (v, base) => Math.round(v * 0.22 + base * 0.78);
+                tile.style.setProperty('--tile-bg', `rgb(${m(r, 239)}, ${m(g, 236)}, ${m(b, 230)})`);
+                tile.classList.remove('is-dark');
+            } else { // dark site: deepened tone of its own colour
+                const k = Math.min(0.62, 0.42 / Math.max(lum, 0.18));
+                tile.style.setProperty('--tile-bg', `rgb(${Math.round(r * k)}, ${Math.round(g * k)}, ${Math.round(b * k)})`);
+                tile.classList.add('is-dark');
+            }
+        } catch (e) { /* keep default concrete tile */ }
     }
-
-    // while scrolling (desktop), the plate follows the row in the reading zone of the screen
-    const wide = window.matchMedia('(min-width: 961px)');
-    let ticking = false;
-    function followScroll() {
-        ticking = false;
-        if (!wide.matches) return;
-        const box = index.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > innerHeight) return;
-        const line = innerHeight * 0.42;
-        let best = null, dist = Infinity;
-        rows.forEach(r => {
-            if (r.classList.contains('is-filtered-out')) return;
-            const b = r.getBoundingClientRect();
-            const d = Math.abs((b.top + b.bottom) / 2 - line);
-            if (d < dist) { dist = d; best = r; }
-        });
-        if (best) show(best);
-    }
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(followScroll); } }, { passive: true });
-
-    rows.forEach(row => {
-        const link = row.querySelector('.work-link');
-        link.addEventListener('mouseenter', () => show(row));
-        link.addEventListener('focus', () => show(row));
+    projects.forEach(t => {
+        const img = t.querySelector('img');
+        if (img.complete && img.naturalWidth) paint(t, img);
+        else img.addEventListener('load', () => paint(t, img), { once: true });
     });
 
-    // filter (shares the existing buttons)
+    // reveal
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+        tiles.forEach(t => io.observe(t));
+    } else tiles.forEach(t => t.classList.add('is-in'));
+
+    // filter
     document.querySelectorAll('.project-filter button').forEach(btn => {
         btn.addEventListener('click', () => {
             const f = btn.dataset.filter;
-            rows.forEach(r => r.classList.toggle('is-filtered-out', f !== 'all' && r.dataset.category !== f));
-            const firstVisible = rows.find(r => !r.classList.contains('is-filtered-out'));
-            if (firstVisible) { current = -1; show(firstVisible); }
+            grid.classList.toggle('is-filtered', f !== 'all');
+            projects.forEach(t => {
+                const out = f !== 'all' && t.dataset.category !== f;
+                t.classList.toggle('is-filtered-out', out);
+                if (!out) t.classList.add('is-in');
+            });
         });
     });
-
-    show(rows[0]);
 })();
