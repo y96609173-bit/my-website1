@@ -1,0 +1,197 @@
+/* Selected websites — "Index of works": a museum catalogue list with a sticky plate preview.
+   Uses the portfolio tokens from index.css (bone / ink / brass, hairlines). */
+
+.works-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); /* RTL: list on the right, plate on the left */
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    align-items: start;
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--border-strong);
+}
+
+/* ---------- list ---------- */
+.works-list { list-style: none; margin: 0; padding: 0; order: 1; counter-reset: none; }
+.work-row { border-bottom: 1px solid var(--border-grid); }
+.work-row.is-filtered-out { display: none; }
+
+.work-link {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) auto 2rem;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.55rem 0.25rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    position: relative;
+    transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-link::before { /* brass hairline that draws in on the active row */
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 0;
+    background: var(--accent-color);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-num {
+    font-family: var(--font-english);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+.work-main { display: grid; gap: 0.45rem; min-width: 0; }
+.work-title {
+    font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.45;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-sector {
+    font-family: var(--font-english);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.work-year {
+    font-family: var(--font-english);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+}
+.work-arrow {
+    font-family: var(--font-english);
+    color: var(--text-secondary);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    justify-self: end;
+}
+.work-thumb { display: none; }
+
+.work-row.is-active .work-link::before,
+.work-link:hover::before,
+.work-link:focus-visible::before { width: 100%; }
+.work-row.is-active .work-num,
+.work-link:hover .work-num,
+.work-link:focus-visible .work-num { color: var(--accent-color); }
+.work-row.is-active .work-title,
+.work-link:hover .work-title,
+.work-link:focus-visible .work-title { transform: translateX(-10px); }
+.work-row.is-active .work-arrow,
+.work-link:hover .work-arrow,
+.work-link:focus-visible .work-arrow { opacity: 1; transform: translateX(0); color: var(--accent-color); }
+.work-link:focus-visible { outline: 1px solid var(--accent-color); outline-offset: 4px; }
+
+/* ---------- sticky plate preview ---------- */
+.works-preview { order: 2; align-self: stretch; }
+.works-preview-sticky { position: sticky; top: 6.5rem; padding-top: 1.55rem; }
+.works-preview-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    font-family: var(--font-english);
+    letter-spacing: 0.16em;
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+}
+.works-preview-num {
+    font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+.works-preview-frame {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-secondary);
+    box-shadow: 0 30px 60px -40px rgba(17, 17, 17, 0.35);
+}
+.works-preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border-grid);
+    direction: ltr;
+}
+.works-preview-bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(17, 17, 17, 0.16); }
+.works-preview-addr {
+    margin-inline: auto;
+    font-style: normal;
+    font-family: var(--font-english);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 3px 12px;
+}
+.works-preview-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-secondary); transition: aspect-ratio 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.works-preview-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.55s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.works-preview-img.is-active { opacity: 1; transform: scale(1); }
+.works-preview-desc {
+    margin: 1.4rem 0 0.6rem;
+    color: var(--text-secondary);
+    line-height: 1.95;
+    font-size: 0.95rem;
+    max-width: 52ch;
+    min-height: 5.8em;
+}
+.works-preview-tags {
+    font-family: var(--font-english);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+}
+
+/* ---------- tablet / mobile: catalogue cards with thumbnails ---------- */
+@media (max-width: 960px) {
+    .works-index { grid-template-columns: 1fr; gap: 0; }
+    .works-preview { display: none; }
+    .work-link {
+        grid-template-columns: 2.4rem minmax(0, 1fr) 1.5rem;
+        grid-template-areas:
+            "thumb thumb thumb"
+            "num main arrow";
+        row-gap: 1.1rem;
+        padding: 1.6rem 0;
+    }
+    .work-thumb {
+        display: block;
+        grid-area: thumb;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border-strong);
+    }
+    .work-num { grid-area: num; align-self: start; padding-top: 0.35rem; }
+    .work-main { grid-area: main; }
+    .work-year { display: none; }
+    .work-arrow { grid-area: arrow; opacity: 1; transform: none; align-self: start; padding-top: 0.3rem; }
+    .work-row.is-active .work-title, .work-link:hover .work-title { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-link, .work-link::before, .work-title, .work-arrow, .works-preview-img { transition: none !important; }
+    .works-preview-img { transform: none !important; }
+}
