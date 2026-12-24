@@ -91,6 +91,10 @@
 .work-link:focus-visible .work-arrow { opacity: 1; transform: translateX(0); color: var(--accent-color); }
 .work-link:focus-visible { outline: 1px solid var(--accent-color); outline-offset: 4px; }
 
+/* overflow-x: hidden on html/body turns body into a scroll container and breaks position: sticky;
+   clip keeps the same "no sideways scroll" without that side effect */
+html, body { overflow-x: clip; }
+
 /* ---------- sticky plate preview ---------- */
 .works-preview { order: 2; align-self: stretch; }
 .works-preview-sticky { position: sticky; top: 6.5rem; padding-top: 1.55rem; }
