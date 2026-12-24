@@ -6,7 +6,7 @@ import html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
-BASE = "https://yousefbatyah.vercel.app"
+BASE = "https://www.yousefbatyah.com"
 WA = "https://wa.me/966583662379"
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 

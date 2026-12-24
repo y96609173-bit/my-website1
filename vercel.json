@@ -1,6 +1,12 @@
 {
   "redirects": [
-    { "source": "/admin/", "destination": "/admin", "permanent": false }
+    { "source": "/admin/", "destination": "/admin", "permanent": false },
+    {
+      "source": "/:path((?!admin|_vercel).*)",
+      "has": [{ "type": "host", "value": "yousefbatyah.vercel.app" }],
+      "destination": "https://www.yousefbatyah.com/:path",
+      "permanent": true
+    }
   ],
   "rewrites": [
     { "source": "/admin", "destination": "https://studio-os-admin-ten.vercel.app/admin" },
