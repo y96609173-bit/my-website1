@@ -1,6 +1,8 @@
 {
   "redirects": [
     { "source": "/admin/", "destination": "/admin", "permanent": false },
+    { "source": "/links", "destination": "/links/", "permanent": true },
+    { "source": "/l", "destination": "/links/", "permanent": true },
     {
       "source": "/:path((?!admin|_vercel).*)",
       "has": [{ "type": "host", "value": "yousefbatyah.vercel.app" }],
