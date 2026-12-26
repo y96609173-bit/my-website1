@@ -60,7 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section, footer');
     const brandNumber = document.querySelector('.brand-number');
 
+    let navTicking = false;
     window.addEventListener('scroll', () => {
+        if (navTicking) return;
+        navTicking = true;
+        requestAnimationFrame(() => { navTicking = false; updateNavOnScroll(); });
+    }, { passive: true });
+    function updateNavOnScroll() {
         let current = '';
         let currentNum = '01';
 
@@ -82,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (brandNumber && currentNum) {
             brandNumber.textContent = `EXHIBITION / ${currentNum}`;
         }
-    });
+    }
 
     // 3. Cinematic Exhibition Reveals (Mask & Soft Translate Reveal)
     const revealElements = document.querySelectorAll('.statement-title, .manifesto-quote, .manifesto-body, .about-body, .about-stats, .marks-header, .mark-exhibit, .services-header, .service-item, .process-step, .philosophy-header, .philosophy-row, .brief-title, .brief-subtitle, .brief-form');
@@ -186,38 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         spread.addEventListener('mouseleave', () => {
             if (reticle) reticle.classList.remove('view-hover');
-        });
-    });
-
-    // 5. Subtle Parallax float for logo columns on scroll (Independent movement)
-    const logoCols = document.querySelectorAll('.mark-exhibit .mark-image-col');
-    window.addEventListener('scroll', () => {
-        if (window.innerWidth <= 1024) {
-            logoCols.forEach(col => {
-                col.style.transform = '';
-            });
-            return;
-        }
-        const scrolled = window.scrollY;
-        logoCols.forEach(col => {
-            const parent = col.closest('.mark-exhibit');
-            if (!parent) return;
-            const rect = parent.getBoundingClientRect();
-            const viewportHeight = window.innerHeight;
-            
-            // Check if exhibit is visible in viewport
-            if (rect.top < viewportHeight && rect.bottom > 0) {
-                const parentCenter = rect.top + rect.height / 2;
-                const viewportCenter = viewportHeight / 2;
-                const offset = (parentCenter - viewportCenter) * 0.05; // extremely gentle coefficient
-                
-                let defaultY = 0;
-                if (parent.classList.contains('mark-exhibit-2')) {
-                    defaultY = -15; // default raised logo column
-                }
-                
-                col.style.transform = `translate3d(0, ${offset + defaultY}px, 0)`;
-            }
         });
     });
 
