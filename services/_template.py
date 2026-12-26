@@ -173,7 +173,7 @@ def page(s, all_s, b):
 
     head = b.head(s["seo_title"], s["description"], url, "website", ld)
     head = head.replace('<link rel="stylesheet" href="/blog/blog.css">',
-                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">\n'
                         '    <link rel="stylesheet" href="/works.css">\n    <link rel="stylesheet" href="/service.css">')
 
     prices = [int(p.replace(",", "")) for _, _, p in s["plans"]]
