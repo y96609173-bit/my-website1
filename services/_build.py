@@ -59,9 +59,9 @@ def page(s, all_s):
                     <h2>وش تستلم</h2>
                     <ul>{points}</ul>
                     {sections}
-                    <h2>أعمال حقيقية من تصميمي</h2>
+                    {'<h2>أعمال حقيقية من تصميمي</h2>' if work else ''}
                 </div>
-                <section class="blog-list">{work}</section>
+                {'<section class="blog-list">' + work + '</section>' if work else ''}
                 <div class="article-body">
                     <h2>الأسعار</h2>
                     <p>كل الأسعار "ابتداءً من"، والسعر النهائي يتحدد حسب احتياجك. التفاصيل الكاملة في <a href="/#pricing">صفحة الباقات</a>.</p>
