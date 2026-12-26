@@ -67,6 +67,48 @@ FACTS = {  # honest, short facts for the hero strip
     "company-systems-design": ["لوحة تحكم وصلاحيات", "تقارير وإشعارات", "صيانة لمدة سنة"],
 }
 
+def _qr(n=25, seed=7):
+    import random
+    r = random.Random(seed)
+    cells = []
+    def finder(x0, y0):
+        return {(x0 + i, y0 + j) for i in range(7) for j in range(7)
+                if i in (0, 6) or j in (0, 6) or (2 <= i <= 4 and 2 <= j <= 4)}
+    fx = finder(0, 0) | finder(n - 7, 0) | finder(0, n - 7)
+    zone = {(x, y) for x in range(8) for y in range(8)} | {(x, y) for x in range(n - 8, n) for y in range(8)} | {(x, y) for x in range(8) for y in range(n - 8, n)}
+    for y in range(n):
+        for x in range(n):
+            if (x, y) in fx or ((x, y) not in zone and r.random() < 0.48):
+                cells.append(f'<rect x="{x}" y="{y}" width="1" height="1"/>')
+    return f'<svg viewBox="0 0 {n} {n}" fill="currentColor" aria-hidden="true">{"".join(cells)}</svg>'
+
+def visual(slug, keys):
+    if keys:
+        ks = keys[:3]
+        HI = ' fetchpriority="high"'
+        figs = "".join(
+            f'<figure class="s{i}"><img src="{TILES[k]["src"]}" alt="{esc(TILES[k]["alt"])}" width="{TILES[k]["w"]}" height="{TILES[k]["h"]}"'
+            f'{"" if i > 1 else HI} decoding="async"></figure>' for i, k in enumerate(ks, 1))
+        return f'<div class="svc-visual svc-shots n{len(ks)}">{figs}<span class="svc-cap mono-tag">FROM MY WORK</span></div>'
+    if slug == "digital-menu-design":
+        items = [("قهوة مختصة", "١٨"), ("كرواسون زبدة", "١٥"), ("تشيز كيك", "٢٤")]
+        rows = "".join(f'<li><span>{a}</span><b>{p} ر.س</b></li>' for a, p in items)
+        return (f'<div class="svc-visual svc-menu"><div class="phone"><div class="phone-top"><strong>اسم المطعم</strong><span>MENU</span></div>'
+                f'<div class="chips"><i class="on">المشروبات</i><i>الحلا</i><i>الوجبات</i></div><ul>{rows}</ul></div>'
+                f'<div class="qrcard">{_qr()}<span>امسح لعرض المنيو</span></div>'
+                f'<span class="svc-cap mono-tag">ILLUSTRATIVE EXAMPLE</span></div>')
+    if slug == "company-systems-design":
+        bars = "".join(f'<i style="height:{h}%"></i>' for h in (38, 55, 44, 72, 60, 86, 68))
+        rows = "".join(f'<li><span>{a}</span><em>{b}</em><b class="{c}">{d}</b></li>' for a, b, c, d in [
+            ("طلب #1042", "العميل أ", "ok", "مكتمل"), ("طلب #1043", "العميل ب", "wip", "قيد التنفيذ"), ("طلب #1044", "العميل ج", "new", "جديد")])
+        nav = "".join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(5))
+        return (f'<div class="svc-visual svc-dash"><div class="win"><div class="bar"><u></u><u></u><u></u></div><div class="body">'
+                f'<aside>{nav}</aside><div class="main"><div class="kpis"><div><small>الطلبات</small><strong>١٢٨</strong></div>'
+                f'<div><small>الموظفون</small><strong>٢٤</strong></div><div class="gold"><small>المبيعات</small><strong>٩٢٬٤٠٠</strong></div></div>'
+                f'<div class="chart">{bars}</div><ul>{rows}</ul></div></div></div>'
+                f'<span class="svc-cap mono-tag">ILLUSTRATIVE EXAMPLE — SAMPLE DATA</span></div>')
+    return ""
+
 def tile(slug, n, uniform):
     t = TILES[slug]
     cls = "is-wide" if uniform else t["cls"]
@@ -168,10 +210,14 @@ def page(s, all_s, b):
                         {'<a class="svc-btn ghost" href="#works">شوف الأعمال</a>' if works else '<a class="svc-btn ghost" href="#pricing">شوف السعر</a>' if pricing else ''}
                     </div>
                 </div>
-                <aside class="svc-hero-side">
-                    {price_block}
-                    <ul class="svc-facts">{facts}</ul>
-                </aside>
+                {visual(slug, keys)}
+            </div>
+            <span class="svc-ghost" aria-hidden="true">{idx:02d}</span>
+        </section>
+        <section class="svc-strip">
+            <div class="container svc-strip-grid">
+                <div class="svc-strip-price">{price_block}</div>
+                <ul class="svc-facts">{facts}</ul>
             </div>
         </section>
         <section class="svc-section">
