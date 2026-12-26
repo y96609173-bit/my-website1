@@ -77,8 +77,10 @@ def main():
     svcs = json.loads((SVC / "services.json").read_text(encoding="utf-8"))
     for s in svcs:
         (SVC / f"{s['slug']}.html").write_text(page(s, svcs), encoding="utf-8")
+    (SVC / "index.html").write_text(_template.index_page(svcs, b), encoding="utf-8")
     sm = ROOT / "sitemap.xml"
     lines = [l for l in sm.read_text(encoding="utf-8").splitlines() if "/services/" not in l and "</urlset>" not in l]
+    lines.append(f"  <url><loc>{BASE}/services/</loc><lastmod>2026-12-26</lastmod><priority>0.9</priority></url>")
     for s in svcs:
         lines.append(f"  <url><loc>{BASE}/services/{s['slug']}.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>")
     lines = [l for l in lines if "/about.html" not in l]

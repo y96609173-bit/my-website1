@@ -167,7 +167,7 @@ def page(s, all_s, b):
     ld = {"@context": "https://schema.org", "@graph": [svc,
           {"@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "يوسف باعطية", "item": BASE + "/"},
-              {"@type": "ListItem", "position": 2, "name": "الخدمات", "item": BASE + "/#pricing"},
+              {"@type": "ListItem", "position": 2, "name": "الخدمات", "item": BASE + "/services/"},
               {"@type": "ListItem", "position": 3, "name": s["h1"], "item": url}]},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in s["faq"]]}]}
 
@@ -294,4 +294,53 @@ def page(s, all_s, b):
 {b.FOOTER}
 </body>
 </html>
+"""
+
+
+def index_page(all_s, b):
+    BASE, WA, esc = b.BASE, b.WA, b.esc
+    url = BASE + "/services/"
+    title = "خدمات تصميم المواقع والهويات والأنظمة | يوسف باعطية"
+    desc = "كل خدمات الاستوديو في مكان واحد: تصميم المواقع، أنظمة الشركات، المنيو الرقمي، الهوية البصرية والشعارات، ومواقع للمقاولات والمحاماة والعيادات. أسعار تبدأ من 300 ر.س."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "url": url, "name": title, "inLanguage": "ar"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "يوسف باعطية", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "الخدمات", "item": url}]}]}
+    head = b.head(title, desc, url, "website", ld)
+    pre = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;700;800;900&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">\n'
+    head = head.replace('<link rel="stylesheet" href="/blog/blog.css">', pre + '    <link rel="stylesheet" href="/service.css">')
+    cards = ""
+    for i, s in enumerate(all_s, 1):
+        prices = [int(p.replace(",", "")) for _, _, p in s["plans"]]
+        pr = f'<span class="sx-price">من <b>{min(prices):,}</b> ر.س</span>' if prices else ""
+        cards += (f'<a class="sx-card" href="/services/{s["slug"]}.html"><span class="mono-tag">{i:02d}</span>'
+                  f'<h2>{esc(s["service"])}</h2><p>{esc(s["lead"])}</p>'
+                  f'<span class="sx-foot">{pr}<span class="sx-go">شوف التفاصيل &larr;</span></span></a>')
+    wa = f"{WA}?text=" + "السلام عليكم، أبغى أستفسر عن خدماتك"
+    return f"""{head}
+<body class="svc">
+{b.HEADER}
+    <main>
+        <section class="svc-hero sx-hero">
+            <div class="container">
+                <span class="mono-tag">SERVICES / INDEX</span>
+                <h1>خدماتي</h1>
+                <p class="svc-lead">من صفحة تعريفية بسيطة إلى نظام كامل لشركتك. اختر الخدمة وشوف التفاصيل والأسعار والأعمال.</p>
+            </div>
+        </section>
+        <section class="svc-section">
+            <div class="container"><div class="sx-grid">{cards}</div></div>
+        </section>
+        <section class="svc-cta">
+            <div class="container">
+                <span class="mono-tag">LET'S TALK</span>
+                <h2>ما عرفت وش يناسبك؟</h2>
+                <p>قل لي عن نشاطك برسالة وحدة، وأقترح عليك الأنسب بدون أي التزام.</p>
+                <a class="svc-btn light" href="{esc(wa)}" target="_blank" rel="noopener">راسلني على الواتساب <span>&larr;</span></a>
+            </div>
+        </section>
+    </main>
+{b.FOOTER}
+</body></html>
 """

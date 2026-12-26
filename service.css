@@ -254,3 +254,17 @@ body.svc main { padding-top: 85px; }
 
 .svc-points span, .svc-block .mono-tag { color: var(--accent-text, #86661D); }
 .svc-section:not(.svc-tint) .svc-head .mono-tag { color: var(--text-secondary); }
+
+/* services index */
+.sx-hero { padding: 5rem 0 3.5rem; }
+.sx-hero .svc-hero-grid { display: block; }
+.sx-hero h1 { margin-bottom: 1.25rem; }
+.sx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.sx-card { display: flex; flex-direction: column; gap: .9rem; padding: 2rem 1.75rem 1.5rem; border: 1px solid var(--border-grid); background: #fff; text-decoration: none; color: var(--text-primary); transition: border-color .3s ease, transform .3s ease; }
+.sx-card:hover { border-color: var(--text-primary); transform: translateY(-3px); }
+.sx-card h2 { font-size: 1.5rem; letter-spacing: 0; }
+.sx-card p { color: var(--text-secondary); line-height: 1.8; flex: 1; font-size: .98rem; }
+.sx-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--border-grid); font-size: .9rem; }
+.sx-price b { font-family: var(--font-english); font-size: 1.4rem; }
+.sx-go { color: var(--accent-text, #86661D); font-weight: 600; }
+@media (max-width: 768px) { .sx-grid { grid-template-columns: 1fr; } .sx-hero { padding: 3.5rem 0 2rem; } }
