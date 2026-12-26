@@ -6,6 +6,18 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765"],
       "port": 8765
+    },
+    {
+      "name": "redbull",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\HUAWEI\\OneDrive - Saudi Electronic University\\سطح المكتب\\redbull-experience", "run", "dev", "--", "-p", "3123"],
+      "port": 3123
+    },
+    {
+      "name": "studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\HUAWEI\\OneDrive - Saudi Electronic University\\سطح المكتب\\تنظيم شغل", "run", "dev", "--", "-p", "3200"],
+      "port": 3200
     }
   ]
 }

@@ -1,0 +1,1232 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1798141049.1008363,
+    "seen": 1798293479.526075,
+    "ast_hash": "93c615bbc46ce280ddd4c6775d24b377",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1798293332.0703762,
+    "seen": 1798293479.526075,
+    "ast_hash": "006012ec5a3dce23a1175d927b6408ad",
+    "semantic_hash": ""
+  },
+  "api/submit.js": {
+    "mtime": 1797852901.6273916,
+    "seen": 1798293479.526075,
+    "ast_hash": "cd3b1a740cd7ac39b5cd45660364463d",
+    "semantic_hash": ""
+  },
+  "blog/_build.py": {
+    "mtime": 1798312522.7444527,
+    "seen": 1798314084.3370326,
+    "ast_hash": "2bda0f35482742e90f6efb9fa21179dd",
+    "semantic_hash": ""
+  },
+  "blog/blog.css": {
+    "mtime": 1798307005.1822023,
+    "seen": 1798314084.3370326,
+    "ast_hash": "969bbfba3aa84b2f360584676b0a3216",
+    "semantic_hash": ""
+  },
+  "blog/posts.json": {
+    "mtime": 1798311559.6390336,
+    "seen": 1798314084.3370326,
+    "ast_hash": "aef7f1f0edfd01dd2833a33faa79b9f1",
+    "semantic_hash": ""
+  },
+  "index.css": {
+    "mtime": 1798312067.678008,
+    "seen": 1798314084.3370326,
+    "ast_hash": "88db730c6d59177f8a495c0cf07b9b63",
+    "semantic_hash": ""
+  },
+  "index.js": {
+    "mtime": 1798310885.5261312,
+    "seen": 1798314084.3370326,
+    "ast_hash": "34900e5c3428e8e353dc5d89dea82b07",
+    "semantic_hash": ""
+  },
+  "services/_build.py": {
+    "mtime": 1798312515.712853,
+    "seen": 1798314084.3370326,
+    "ast_hash": "1374dcbc3c11ac72d512be604376bff8",
+    "semantic_hash": ""
+  },
+  "services/services.json": {
+    "mtime": 1798311559.6272123,
+    "seen": 1798314084.3370326,
+    "ast_hash": "950281d5e5126f17d3df162eb7eebcec",
+    "semantic_hash": ""
+  },
+  "track.js": {
+    "mtime": 1798213554.138151,
+    "seen": 1798293479.526075,
+    "ast_hash": "8b807e47f792edb52625056b45f7502e",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1798312652.794126,
+    "seen": 1798314084.3370326,
+    "ast_hash": "4ef58353993cb8ac71c98e25a37c2b52",
+    "semantic_hash": ""
+  },
+  "works.css": {
+    "mtime": 1798138820.9501343,
+    "seen": 1798293479.526075,
+    "ast_hash": "7ccce4cf567cbe380fa10c8c301b2af6",
+    "semantic_hash": ""
+  },
+  "works.js": {
+    "mtime": 1798138653.3190444,
+    "seen": 1798293479.526075,
+    "ast_hash": "fa737ad822014ee9e22a55fab798d28b",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1798293332.3099804,
+    "seen": 1798293479.526075,
+    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "semantic_hash": ""
+  },
+  "404.html": {
+    "mtime": 1798211284.486091,
+    "seen": 1798293479.526075,
+    "ast_hash": "ca43cb0e7f4d3710b1e03b4b019445e0",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1798293332.0678055,
+    "seen": 1798293479.526075,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  },
+  "blog/contracting-company-website.html": {
+    "mtime": 1798312523.2774103,
+    "seen": 1798314084.3370326,
+    "ast_hash": "89974a28d236d64486ebc6d2fc3c01cf",
+    "semantic_hash": ""
+  },
+  "blog/index.html": {
+    "mtime": 1798312523.2831516,
+    "seen": 1798314084.3370326,
+    "ast_hash": "6c602124062b8527142754ae15e625f6",
+    "semantic_hash": ""
+  },
+  "blog/law-firm-website.html": {
+    "mtime": 1798312523.2774103,
+    "seen": 1798314084.3370326,
+    "ast_hash": "375102c02bc72e5b1efa6669b3c7d290",
+    "semantic_hash": ""
+  },
+  "blog/logo-vs-brand-identity.html": {
+    "mtime": 1798312523.2806044,
+    "seen": 1798314084.3370326,
+    "ast_hash": "3ced94a3450bf50b7242832fe59e6fcc",
+    "semantic_hash": ""
+  },
+  "blog/restaurant-digital-menu-ramadan.html": {
+    "mtime": 1798312523.2824252,
+    "seen": 1798314084.3370326,
+    "ast_hash": "89ec257d592ff0addcb04bc23e786dcc",
+    "semantic_hash": ""
+  },
+  "blog/website-design-cost-saudi.html": {
+    "mtime": 1798312523.2774103,
+    "seen": 1798314084.3370326,
+    "ast_hash": "7f4b5709af215333447d385c6656d507",
+    "semantic_hash": ""
+  },
+  "case-study/aldhawaher.html": {
+    "mtime": 1798312522.7542086,
+    "seen": 1798314084.3370326,
+    "ast_hash": "93bf1cb7947688fe39a334070232cfaf",
+    "semantic_hash": ""
+  },
+  "case-study/ana-kama.html": {
+    "mtime": 1798312522.7602923,
+    "seen": 1798314084.3370326,
+    "ast_hash": "160871391009183d5783634ef820b7ac",
+    "semantic_hash": ""
+  },
+  "case-study/asasko.html": {
+    "mtime": 1798312522.7675471,
+    "seen": 1798314084.3370326,
+    "ast_hash": "bab43a774f5d729defa0fde10effae5b",
+    "semantic_hash": ""
+  },
+  "case-study/bronze-minaret.html": {
+    "mtime": 1798312522.7715824,
+    "seen": 1798314084.3370326,
+    "ast_hash": "1fad9441fab101cb9397499496606de3",
+    "semantic_hash": ""
+  },
+  "case-study/elite-finance.html": {
+    "mtime": 1798312522.789979,
+    "seen": 1798314084.3370326,
+    "ast_hash": "770bd4912ad911e2903312cb5a7e232f",
+    "semantic_hash": ""
+  },
+  "case-study/esnad.html": {
+    "mtime": 1798312522.7919803,
+    "seen": 1798314084.3370326,
+    "ast_hash": "fd654f19016eafd3e48f7ef2a46e2995",
+    "semantic_hash": ""
+  },
+  "case-study/mosadaqah.html": {
+    "mtime": 1798312522.794979,
+    "seen": 1798314084.3370326,
+    "ast_hash": "1c450f7e4aaf768c6459b02f191403df",
+    "semantic_hash": ""
+  },
+  "case-study/park.html": {
+    "mtime": 1798312522.799539,
+    "seen": 1798314084.3370326,
+    "ast_hash": "ab791328a19deaa9875bdc015dfa64ba",
+    "semantic_hash": ""
+  },
+  "case-study/red-bull.html": {
+    "mtime": 1798312522.8039067,
+    "seen": 1798314084.3370326,
+    "ast_hash": "64e792ffb2f1139743c106498302794b",
+    "semantic_hash": ""
+  },
+  "case-study/rouad-contracting.html": {
+    "mtime": 1798312522.807402,
+    "seen": 1798314084.3370326,
+    "ast_hash": "681ef35fa3eba69d310b0aea28705877",
+    "semantic_hash": ""
+  },
+  "case-study/stronger-with-you.html": {
+    "mtime": 1798312522.8084142,
+    "seen": 1798314084.3370326,
+    "ast_hash": "30c3d7a6e50cb10144902d9c6d49ed02",
+    "semantic_hash": ""
+  },
+  "case-study/wejdan.html": {
+    "mtime": 1798312522.8215344,
+    "seen": 1798314084.3370326,
+    "ast_hash": "12d30802d7ff7b266de4e6f2319ad776",
+    "semantic_hash": ""
+  },
+  "case-study/white-prime.html": {
+    "mtime": 1798312522.823533,
+    "seen": 1798314084.3370326,
+    "ast_hash": "fc02d0645c7a91dbc6b53be3188ca820",
+    "semantic_hash": ""
+  },
+  "case-study/yousef-clinics.html": {
+    "mtime": 1798312522.8255334,
+    "seen": 1798314084.3370326,
+    "ast_hash": "98ce957bb7f99ee6049666e56eb21f70",
+    "semantic_hash": ""
+  },
+  "case-study/ziyad-al-ayadi.html": {
+    "mtime": 1798312522.8275313,
+    "seen": 1798314084.3370326,
+    "ast_hash": "c67bb65f65716fbd69a1ff70c5fdcc43",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1798312522.905031,
+    "seen": 1798314084.3370326,
+    "ast_hash": "24fa7482b68080e41931343b3e0b5dc5",
+    "semantic_hash": ""
+  },
+  "links/index.html": {
+    "mtime": 1798311266.975011,
+    "seen": 1798314084.3370326,
+    "ast_hash": "b96e9ec82028fe0a245b96748e8e84c3",
+    "semantic_hash": ""
+  },
+  "pricing.html": {
+    "mtime": 1798135208.2368014,
+    "seen": 1798293479.526075,
+    "ast_hash": "4136bbcd3de86d2b88538c59cd5f9dee",
+    "semantic_hash": ""
+  },
+  "robots.txt": {
+    "mtime": 1798135208.2378018,
+    "seen": 1798293479.526075,
+    "ast_hash": "9e2f9017c52817fe0adc4b1427326a7d",
+    "semantic_hash": ""
+  },
+  "services/brand-identity-jeddah.html": {
+    "mtime": 1798312523.5161085,
+    "seen": 1798314084.3370326,
+    "ast_hash": "b870d9eae088959357f9a0dc12342f99",
+    "semantic_hash": ""
+  },
+  "services/clinic-website-design.html": {
+    "mtime": 1798312523.5141482,
+    "seen": 1798314084.3370326,
+    "ast_hash": "1280b5bcad7c813b93c162d8861830d9",
+    "semantic_hash": ""
+  },
+  "services/contracting-company-website.html": {
+    "mtime": 1798312523.511126,
+    "seen": 1798314084.3370326,
+    "ast_hash": "1e4ad8b7188adab9539c4f88746b38e1",
+    "semantic_hash": ""
+  },
+  "services/law-firm-website-design.html": {
+    "mtime": 1798312523.513137,
+    "seen": 1798314084.3370326,
+    "ast_hash": "b62d8eedd9f8bf73553469b3e99aeb65",
+    "semantic_hash": ""
+  },
+  "services/web-design-jeddah.html": {
+    "mtime": 1798312523.511126,
+    "seen": 1798314084.3370326,
+    "ast_hash": "cf42e0f67f0ae9a076b12afe21571dd3",
+    "semantic_hash": ""
+  },
+  "WP.png": {
+    "mtime": 1787743673.9841516,
+    "seen": 1798293479.526075,
+    "ast_hash": "3183712397a9269a1257e2701fc397ce",
+    "semantic_hash": ""
+  },
+  "assets/Screenshot 2026-08-06 203351.png": {
+    "mtime": 1786037632.1726034,
+    "seen": 1798293479.526075,
+    "ast_hash": "6ce82aa20a347c271993e26fb4139ed4",
+    "semantic_hash": ""
+  },
+  "assets/Screenshot 2026-08-06 203414.png": {
+    "mtime": 1786037654.5768917,
+    "seen": 1798293479.526075,
+    "ast_hash": "9504fde7c5dbe0d4b3324d55a2ec8280",
+    "semantic_hash": ""
+  },
+  "assets/Screenshot 2026-08-06 203450.png": {
+    "mtime": 1786037691.148566,
+    "seen": 1798293479.526075,
+    "ast_hash": "8979b7f1d37ac5594b406d8c8197fdf3",
+    "semantic_hash": ""
+  },
+  "assets/Screenshot 2026-08-08 011416.png": {
+    "mtime": 1786140857.032593,
+    "seen": 1798293479.526075,
+    "ast_hash": "32fb66fb8d73c10b80b0104e3842354d",
+    "semantic_hash": ""
+  },
+  "assets/Screenshot 2026-08-08 011439.png": {
+    "mtime": 1786140880.5119889,
+    "seen": 1798293479.526075,
+    "ast_hash": "fc4d916e74421c0468ac603914f45fb1",
+    "semantic_hash": ""
+  },
+  "assets/WP.png": {
+    "mtime": 1787743673.9841516,
+    "seen": 1798293479.526075,
+    "ast_hash": "3183712397a9269a1257e2701fc397ce",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/about.png": {
+    "mtime": 1792842111.594338,
+    "seen": 1798293479.526075,
+    "ast_hash": "3c8aff77d01161071a8ed9543db4edf1",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/blog.png": {
+    "mtime": 1792842120.7878497,
+    "seen": 1798293479.526075,
+    "ast_hash": "349394635191b733b7cab35fcf24a578",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/contact.png": {
+    "mtime": 1792842127.0318775,
+    "seen": 1798293479.526075,
+    "ast_hash": "09738fe0615941f118435367eb3c405d",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/courses.png": {
+    "mtime": 1792842078.626422,
+    "seen": 1798293479.526075,
+    "ast_hash": "85c3ff3cd63067eeed3a31c81bf13063",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/dashboard.png": {
+    "mtime": 1792842141.9883256,
+    "seen": 1798293479.526075,
+    "ast_hash": "85075650697a73b57f7d3f5eb8cc7bad",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/hero.png": {
+    "mtime": 1792842070.8812954,
+    "seen": 1798293479.526075,
+    "ast_hash": "bb320c1c4ebd2c8d9b096fe0b89f6ee1",
+    "semantic_hash": ""
+  },
+  "assets/aldhawaher/trainers.png": {
+    "mtime": 1792842102.8898451,
+    "seen": 1798293479.526075,
+    "ast_hash": "4974a56ac51c5c6646ccb6ab13e05ad6",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/about.jpg": {
+    "mtime": 1797780653.4372709,
+    "seen": 1798293479.526075,
+    "ast_hash": "ba5ae0652ef34c8daea5a69a52ccc8e2",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/coloring.jpg": {
+    "mtime": 1797780653.8111687,
+    "seen": 1798293479.526075,
+    "ast_hash": "73fa36da917674fb87abc7165ccc9728",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/create-character.jpg": {
+    "mtime": 1797780653.979776,
+    "seen": 1798293479.526075,
+    "ast_hash": "b4ae8c76ce8a70983026862f4791f0ca",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/designer.jpg": {
+    "mtime": 1797780653.1547635,
+    "seen": 1798293479.526075,
+    "ast_hash": "d53074d3bf472fac16d2de0820642823",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/hero.jpg": {
+    "mtime": 1797780652.9331324,
+    "seen": 1798293479.526075,
+    "ast_hash": "88ebc296ef69df1461c2809fde4fb026",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/objectives.jpg": {
+    "mtime": 1797780653.6115012,
+    "seen": 1798293479.526075,
+    "ast_hash": "576a1f76f5e05c3d7a0f50f57466acf4",
+    "semantic_hash": ""
+  },
+  "assets/ana-kama/survey-page.jpg": {
+    "mtime": 1797780654.1478958,
+    "seen": 1798293479.526075,
+    "ast_hash": "709561d7d397242e375a147911112bc2",
+    "semantic_hash": ""
+  },
+  "assets/asasko/cta.png": {
+    "mtime": 1792842684.444265,
+    "seen": 1798293479.526075,
+    "ast_hash": "e09167db2b1bf9d013ea23ae0ceec103",
+    "semantic_hash": ""
+  },
+  "assets/asasko/faq.png": {
+    "mtime": 1792842676.4530406,
+    "seen": 1798293479.526075,
+    "ast_hash": "6a06076d4e8a2b2d1230f9a7abe2a8f6",
+    "semantic_hash": ""
+  },
+  "assets/asasko/features.png": {
+    "mtime": 1792842658.5120876,
+    "seen": 1798293479.526075,
+    "ast_hash": "1cf6def940de089ce40268df6d4d4b2b",
+    "semantic_hash": ""
+  },
+  "assets/asasko/hero.png": {
+    "mtime": 1792842644.3445976,
+    "seen": 1798293479.526075,
+    "ast_hash": "4bb513028613cb1099fbbd7b01d7e289",
+    "semantic_hash": ""
+  },
+  "assets/asasko/process.png": {
+    "mtime": 1792842670.580773,
+    "seen": 1798293479.526075,
+    "ast_hash": "3bde62a4edf04589990e58c176c8158a",
+    "semantic_hash": ""
+  },
+  "assets/asasko/projects.png": {
+    "mtime": 1792842663.2335784,
+    "seen": 1798293479.526075,
+    "ast_hash": "eee4252ebd31767e56816ad71a7d2db4",
+    "semantic_hash": ""
+  },
+  "assets/asasko/services.png": {
+    "mtime": 1792842649.974747,
+    "seen": 1798293479.526075,
+    "ast_hash": "0c57975eb137ba09472156a93f181474",
+    "semantic_hash": ""
+  },
+  "assets/bento/aldhawaher.jpg": {
+    "mtime": 1798152287.8288276,
+    "seen": 1798293479.526075,
+    "ast_hash": "2d4dd1ccb6c3652f3b3ce60d34656fce",
+    "semantic_hash": ""
+  },
+  "assets/bento/almanara.jpg": {
+    "mtime": 1798152287.6994336,
+    "seen": 1798293479.526075,
+    "ast_hash": "af9fcfd86859e7f0c9ecd2a80ba5363d",
+    "semantic_hash": ""
+  },
+  "assets/bento/alrowad.jpg": {
+    "mtime": 1798152287.6288433,
+    "seen": 1798293479.526075,
+    "ast_hash": "5ad0d953d615db9a319feb17ccd736c4",
+    "semantic_hash": ""
+  },
+  "assets/bento/ana-kama.jpg": {
+    "mtime": 1798152288.1610885,
+    "seen": 1798293479.526075,
+    "ast_hash": "58651f894c8836a4b3fa7104c43e9776",
+    "semantic_hash": ""
+  },
+  "assets/bento/asasko.jpg": {
+    "mtime": 1798152287.8767898,
+    "seen": 1798293479.526075,
+    "ast_hash": "be2c27abe4aa51147c6ef671f980db88",
+    "semantic_hash": ""
+  },
+  "assets/bento/esnad.jpg": {
+    "mtime": 1798152287.977015,
+    "seen": 1798293479.526075,
+    "ast_hash": "09235a251de6ad3f133e636b0d91b887",
+    "semantic_hash": ""
+  },
+  "assets/bento/mosadaqah.jpg": {
+    "mtime": 1798152288.064135,
+    "seen": 1798293479.526075,
+    "ast_hash": "4d26543f2d9d6ff59cf41071835c2a9f",
+    "semantic_hash": ""
+  },
+  "assets/bento/park.jpg": {
+    "mtime": 1798152287.3731503,
+    "seen": 1798293479.526075,
+    "ast_hash": "a75a3ec19409b7f699a8d9e23ad72acd",
+    "semantic_hash": ""
+  },
+  "assets/bento/redbull.jpg": {
+    "mtime": 1798153021.5172021,
+    "seen": 1798293479.526075,
+    "ast_hash": "2f5208a5a1edfd06bb13e9730fc60e4d",
+    "semantic_hash": ""
+  },
+  "assets/bento/stronger-with-you.jpg": {
+    "mtime": 1798152287.2956724,
+    "seen": 1798293479.526075,
+    "ast_hash": "28978786f7708775e310134f48f7ab65",
+    "semantic_hash": ""
+  },
+  "assets/bento/wealth-forum.jpg": {
+    "mtime": 1798152287.5622363,
+    "seen": 1798293479.526075,
+    "ast_hash": "350dfb128094027ce639a93050baa4d6",
+    "semantic_hash": ""
+  },
+  "assets/bento/white-prime.jpg": {
+    "mtime": 1798152287.7672117,
+    "seen": 1798293479.526075,
+    "ast_hash": "40db989d8f6b66ed9b8fecdd4548ab77",
+    "semantic_hash": ""
+  },
+  "assets/bento/yousef-clinics.jpg": {
+    "mtime": 1798152287.4962468,
+    "seen": 1798293479.526075,
+    "ast_hash": "40b43e815a5ee206a49e13e61bfd223f",
+    "semantic_hash": ""
+  },
+  "assets/bento/ziad-alayadi.jpg": {
+    "mtime": 1798152287.4383004,
+    "seen": 1798293479.526075,
+    "ast_hash": "e1b7e07c44c8968c4f4681c2b85d315f",
+    "semantic_hash": ""
+  },
+  "assets/brand/apple-touch-icon.png": {
+    "mtime": 1797782112.1456861,
+    "seen": 1798293479.526075,
+    "ast_hash": "ba8d4a9dc55608bac633d2d0b0625955",
+    "semantic_hash": ""
+  },
+  "assets/brand/favicon-32.png": {
+    "mtime": 1797782120.7325394,
+    "seen": 1798293479.526075,
+    "ast_hash": "90645e918faa2208931f0e0c47701d8f",
+    "semantic_hash": ""
+  },
+  "assets/brand/icon-192.png": {
+    "mtime": 1797782122.9634497,
+    "seen": 1798293479.526075,
+    "ast_hash": "a9956548d4481e2a10d69c995e99def3",
+    "semantic_hash": ""
+  },
+  "assets/brand/icon-512.png": {
+    "mtime": 1797782110.0658429,
+    "seen": 1798293479.526075,
+    "ast_hash": "de663ccf424fe6cd85ca85cec26f1021",
+    "semantic_hash": ""
+  },
+  "assets/brand/og-image.jpg": {
+    "mtime": 1797782127.1867077,
+    "seen": 1798293479.526075,
+    "ast_hash": "beb151aca6f37b3783ff1473c6846269",
+    "semantic_hash": ""
+  },
+  "assets/esnad/about.png": {
+    "mtime": 1792925921.9996986,
+    "seen": 1798293479.526075,
+    "ast_hash": "709a1946f2b3cd124e4f1d9efb4d7eb2",
+    "semantic_hash": ""
+  },
+  "assets/esnad/contact.png": {
+    "mtime": 1792925959.1163943,
+    "seen": 1798293479.526075,
+    "ast_hash": "b691bc8ae3cccd0697d543d554c3a53c",
+    "semantic_hash": ""
+  },
+  "assets/esnad/hero.png": {
+    "mtime": 1792925914.2156405,
+    "seen": 1798293479.526075,
+    "ast_hash": "8d7e7a2e658da8a81bfc3f9e2f099276",
+    "semantic_hash": ""
+  },
+  "assets/esnad/process.png": {
+    "mtime": 1792925953.4241028,
+    "seen": 1798293479.526075,
+    "ast_hash": "5dea5d4340e38cf7fd87b61d717cb5af",
+    "semantic_hash": ""
+  },
+  "assets/esnad/projects.png": {
+    "mtime": 1792925939.7419086,
+    "seen": 1798293479.526075,
+    "ast_hash": "6868aaff2083e1d0bb6979ea2035f2f0",
+    "semantic_hash": ""
+  },
+  "assets/esnad/services.png": {
+    "mtime": 1792925929.1553538,
+    "seen": 1798293479.526075,
+    "ast_hash": "1f2178f190210ca67be01367c0595c5a",
+    "semantic_hash": ""
+  },
+  "assets/esnad/why-us.png": {
+    "mtime": 1792925945.6590533,
+    "seen": 1798293479.526075,
+    "ast_hash": "319b955ddd9df935fdbaa13555cd5798",
+    "semantic_hash": ""
+  },
+  "assets/hero/hero-3d-poster.jpg": {
+    "mtime": 1798040606.6403167,
+    "seen": 1798293479.526075,
+    "ast_hash": "5c2d385cae2e7de5b65557736e349a08",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/about.png": {
+    "mtime": 1797697420.0547376,
+    "seen": 1798293479.526075,
+    "ast_hash": "d72acaaab5fe31526112b47de4336c34",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/contact.png": {
+    "mtime": 1797697459.920102,
+    "seen": 1798293479.526075,
+    "ast_hash": "44fe46941f4af686c37693a8e03d749d",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/hero.png": {
+    "mtime": 1797697411.1836889,
+    "seen": 1798293479.526075,
+    "ast_hash": "f39e1aabff9482009af445cdce390b34",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/insights.png": {
+    "mtime": 1797697454.6433978,
+    "seen": 1798293479.526075,
+    "ast_hash": "edc8dff92300390251ecfe85367e49ff",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/practice-areas.png": {
+    "mtime": 1797697428.9939926,
+    "seen": 1798293479.526075,
+    "ast_hash": "b67bfb036d2a8becbbbdbd963454fe8e",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/team.png": {
+    "mtime": 1797697438.7759793,
+    "seen": 1798293479.526075,
+    "ast_hash": "78f230b2ec1f4a613c61e3841c4c5d2a",
+    "semantic_hash": ""
+  },
+  "assets/mosadaqah/values.png": {
+    "mtime": 1797697448.041612,
+    "seen": 1798293479.526075,
+    "ast_hash": "1af461e15a053a9563e812fa0378b8ff",
+    "semantic_hash": ""
+  },
+  "assets/park/about.png": {
+    "mtime": 1797699933.9687898,
+    "seen": 1798293479.526075,
+    "ast_hash": "012c24a3f0b00991ee112f1daf950a9b",
+    "semantic_hash": ""
+  },
+  "assets/park/applications.png": {
+    "mtime": 1797699966.3432655,
+    "seen": 1798293479.526075,
+    "ast_hash": "c265b0ec323c13dc26cee52fa499de6e",
+    "semantic_hash": ""
+  },
+  "assets/park/clients.png": {
+    "mtime": 1797700006.4031458,
+    "seen": 1798293479.526075,
+    "ast_hash": "919c6bff182d2c2996c81bd5ca428298",
+    "semantic_hash": ""
+  },
+  "assets/park/consultants.png": {
+    "mtime": 1797700023.8186872,
+    "seen": 1798293479.526075,
+    "ast_hash": "3172f11cef4dc3be77b23cb43fa67203",
+    "semantic_hash": ""
+  },
+  "assets/park/hero.png": {
+    "mtime": 1797699916.3855731,
+    "seen": 1798293479.526075,
+    "ast_hash": "a0901affc601ac8e46b90e7d80bde65b",
+    "semantic_hash": ""
+  },
+  "assets/park/manufacturers.png": {
+    "mtime": 1797700017.687104,
+    "seen": 1798293479.526075,
+    "ast_hash": "69bb193426f59cf6a7682d568c68abdb",
+    "semantic_hash": ""
+  },
+  "assets/park/map.png": {
+    "mtime": 1797699956.2753258,
+    "seen": 1798293479.526075,
+    "ast_hash": "9d7ff72d61d81813469e3faa615755b8",
+    "semantic_hash": ""
+  },
+  "assets/park/partners-directory.png": {
+    "mtime": 1797700003.0966938,
+    "seen": 1798293479.526075,
+    "ast_hash": "e5ad125cc448317738946dc1fa278819",
+    "semantic_hash": ""
+  },
+  "assets/park/projects-filter.png": {
+    "mtime": 1797699990.2032294,
+    "seen": 1798293479.526075,
+    "ast_hash": "fc5c9f3dfce596628cb29314bdf090f4",
+    "semantic_hash": ""
+  },
+  "assets/park/projects-grid.png": {
+    "mtime": 1797699992.6347127,
+    "seen": 1798293479.526075,
+    "ast_hash": "5211834125acf94741e52424c057cee0",
+    "semantic_hash": ""
+  },
+  "assets/park/pumps-sector.png": {
+    "mtime": 1797700048.359914,
+    "seen": 1798293479.526075,
+    "ast_hash": "8489d2f5cba1f3dd46ccdac07bc1dcbb",
+    "semantic_hash": ""
+  },
+  "assets/park/sectors.png": {
+    "mtime": 1797699948.279023,
+    "seen": 1798293479.526075,
+    "ast_hash": "5290a86e64ac46e43913001df258bc42",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-01-hero.jpg": {
+    "mtime": 1798153019.1513572,
+    "seen": 1798293479.526075,
+    "ast_hash": "3ed13de9e69ec061129713975a26dbd8",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-02-explosion.jpg": {
+    "mtime": 1798153019.351637,
+    "seen": 1798293479.526075,
+    "ast_hash": "61406105f5d2edb01f4291a6fa4cff29",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-03-inside-energy.jpg": {
+    "mtime": 1798153019.4635978,
+    "seen": 1798293479.526075,
+    "ast_hash": "a99b9e897f1699dbe86785f89bf22c9e",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-04-vortex.jpg": {
+    "mtime": 1798153019.5795894,
+    "seen": 1798293479.526075,
+    "ast_hash": "2f5df54cfa2e9aff168bf0d6934dd65c",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-05-find-your-energy.jpg": {
+    "mtime": 1798153019.6751833,
+    "seen": 1798293479.526075,
+    "ast_hash": "22583aaabf13ac2a6aaf30b5c6366766",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-06-formula.jpg": {
+    "mtime": 1798153019.7806387,
+    "seen": 1798293479.526075,
+    "ast_hash": "cdeb91366feee9ed8e7ee3aef46e92a1",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-07-skydiving.jpg": {
+    "mtime": 1798153019.8866313,
+    "seen": 1798293479.526075,
+    "ast_hash": "bbe3dff31cd82f06b5d3f2bcbf4ce190",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-08-ride.jpg": {
+    "mtime": 1798153020.0034008,
+    "seen": 1798293479.526075,
+    "ast_hash": "775b4fa2ee405f09e9ad9456f4e05639",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-09-dust-to-liquid.jpg": {
+    "mtime": 1798153020.1129477,
+    "seen": 1798293479.526075,
+    "ast_hash": "22bd618e1853ef67226aa35e1a4a8a30",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-10-finale.jpg": {
+    "mtime": 1798153020.211943,
+    "seen": 1798293479.526075,
+    "ast_hash": "4275c5cfd613337d4d3c8abdad1723e5",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-flavor-1-original.jpg": {
+    "mtime": 1798153020.3163583,
+    "seen": 1798293479.526075,
+    "ast_hash": "5cced2d11991fe6d7187e6e4f08e591b",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-flavor-2-watermelon.jpg": {
+    "mtime": 1798153020.4176712,
+    "seen": 1798293479.526075,
+    "ast_hash": "f2d46af6b40318afaa3a5a8088f8ffe4",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-flavor-3-tropical.jpg": {
+    "mtime": 1798153020.5138228,
+    "seen": 1798293479.526075,
+    "ast_hash": "062af870af034fefb5bdcedb84fcd28c",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-flavor-4-blueberry.jpg": {
+    "mtime": 1798153020.622374,
+    "seen": 1798293479.526075,
+    "ast_hash": "d777501f7671958569319431c1f0ffe1",
+    "semantic_hash": ""
+  },
+  "assets/redbull/desktop-flavor-5-iced.jpg": {
+    "mtime": 1798153020.7226892,
+    "seen": 1798293479.526075,
+    "ast_hash": "40ffe361814857c9297f1ca05320987d",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-explosion.jpg": {
+    "mtime": 1798153020.8506887,
+    "seen": 1798293479.526075,
+    "ast_hash": "36d7872016c49991892a8d2578e0f60a",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-finale.jpg": {
+    "mtime": 1798153020.964884,
+    "seen": 1798293479.526075,
+    "ast_hash": "45f7bf00c4042b66961d5ff659d3bb07",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-flavor-tropical.jpg": {
+    "mtime": 1798153021.0757782,
+    "seen": 1798293479.526075,
+    "ast_hash": "c4f67fa46d5595e33e9313fc0d49401e",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-hero.jpg": {
+    "mtime": 1798153021.1858356,
+    "seen": 1798293479.526075,
+    "ast_hash": "770bff672ddc68128874f39d1f709057",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-inside-energy.jpg": {
+    "mtime": 1798153021.3048153,
+    "seen": 1798293479.526075,
+    "ast_hash": "a38ddb6ef49098cf824244f81bf6d5c3",
+    "semantic_hash": ""
+  },
+  "assets/redbull/mobile-ride.jpg": {
+    "mtime": 1798153021.411958,
+    "seen": 1798293479.526075,
+    "ast_hash": "8e0ebbec312710a0a8e41263cc54b455",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-01-hero.jpg": {
+    "mtime": 1798135948.106802,
+    "seen": 1798293479.526075,
+    "ast_hash": "472532a7b544c45e5dd2eaec7c381ee5",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-02-opening-notes.jpg": {
+    "mtime": 1798135949.9936428,
+    "seen": 1798293479.526075,
+    "ast_hash": "155597aa541b6277eb6861a823c8d07b",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-03-the-heart.jpg": {
+    "mtime": 1798135951.870617,
+    "seen": 1798293479.526075,
+    "ast_hash": "5679f44c03bbed57078fc4ea4fe9e665",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-04-the-depth.jpg": {
+    "mtime": 1798135953.7723043,
+    "seen": 1798293479.526075,
+    "ast_hash": "2c5bcbe89c16c67a237ca93afba7520d",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-05-the-fragrance.jpg": {
+    "mtime": 1798135955.6596951,
+    "seen": 1798293479.526075,
+    "ast_hash": "f4cb81d856a484bb156a274a5ed74c97",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-06-the-experience.jpg": {
+    "mtime": 1798135957.5432622,
+    "seen": 1798293479.526075,
+    "ast_hash": "f4f70f5594788548249eacee8e4a38df",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/desktop-07-final-signature.jpg": {
+    "mtime": 1798135959.4211495,
+    "seen": 1798293479.526075,
+    "ast_hash": "24540d886985f751e21543b878283d3f",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/mobile-final-signature.jpg": {
+    "mtime": 1798135974.7750762,
+    "seen": 1798293479.526075,
+    "ast_hash": "4f9ba6036ffd5e9fd92db6bd04c97c59",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/mobile-hero.jpg": {
+    "mtime": 1798135968.76032,
+    "seen": 1798293479.526075,
+    "ast_hash": "048b9e78ca051ab03aa691f5ef3aec2c",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/mobile-the-fragrance.jpg": {
+    "mtime": 1798135972.883517,
+    "seen": 1798293479.526075,
+    "ast_hash": "2b3c12947d3c21a32f8334c058b47b4f",
+    "semantic_hash": ""
+  },
+  "assets/stronger-with-you/mobile-the-heart.jpg": {
+    "mtime": 1798135970.7018638,
+    "seen": 1798293479.526075,
+    "ast_hash": "a65deac76cae3824a15999d80e1b975f",
+    "semantic_hash": ""
+  },
+  "assets/tech/css.svg": {
+    "mtime": 1798035446.064958,
+    "seen": 1798293479.526075,
+    "ast_hash": "3339dc218b1b6674f5d6d7ae197fb2f6",
+    "semantic_hash": ""
+  },
+  "assets/tech/git.svg": {
+    "mtime": 1798035447.380433,
+    "seen": 1798293479.526075,
+    "ast_hash": "5516628428fc6aae66b070e5dbe052a2",
+    "semantic_hash": ""
+  },
+  "assets/tech/github.svg": {
+    "mtime": 1798035447.4547076,
+    "seen": 1798293479.526075,
+    "ast_hash": "4b3d82f23863f5bdee10a1b7aa8ad05c",
+    "semantic_hash": ""
+  },
+  "assets/tech/html5.svg": {
+    "mtime": 1798035445.911667,
+    "seen": 1798293479.526075,
+    "ast_hash": "0e1ca7a4208b4291d0c7291dcb35c563",
+    "semantic_hash": ""
+  },
+  "assets/tech/javascript.svg": {
+    "mtime": 1798035446.1344292,
+    "seen": 1798293479.526075,
+    "ast_hash": "5fc5f03728bf7f0a636b5fc089df810f",
+    "semantic_hash": ""
+  },
+  "assets/tech/nextdotjs.svg": {
+    "mtime": 1798035446.7886221,
+    "seen": 1798293479.526075,
+    "ast_hash": "cdd7ccd39d7015f13014dacbe1543822",
+    "semantic_hash": ""
+  },
+  "assets/tech/nodedotjs.svg": {
+    "mtime": 1798035446.4514215,
+    "seen": 1798293479.526075,
+    "ast_hash": "24059d838e3f16960e8082ddda63dc91",
+    "semantic_hash": ""
+  },
+  "assets/tech/npm.svg": {
+    "mtime": 1798035446.6062467,
+    "seen": 1798293479.526075,
+    "ast_hash": "fa22ae70175fa8ce566291efe2d53f2c",
+    "semantic_hash": ""
+  },
+  "assets/tech/postgresql.svg": {
+    "mtime": 1798035447.1732588,
+    "seen": 1798293479.526075,
+    "ast_hash": "177543e18dc493f40f71559b6116976e",
+    "semantic_hash": ""
+  },
+  "assets/tech/react.svg": {
+    "mtime": 1798035446.6917746,
+    "seen": 1798293479.526075,
+    "ast_hash": "bb3fc4ae7cfcbef1e495d0fa8621cc20",
+    "semantic_hash": ""
+  },
+  "assets/tech/supabase.svg": {
+    "mtime": 1798035446.9948664,
+    "seen": 1798293479.526075,
+    "ast_hash": "0bad9995004722a274cf54bf90b3ea93",
+    "semantic_hash": ""
+  },
+  "assets/tech/tailwindcss.svg": {
+    "mtime": 1798035446.8902245,
+    "seen": 1798293479.526075,
+    "ast_hash": "cb164e72f764ceb4a413d67fa77c8480",
+    "semantic_hash": ""
+  },
+  "assets/tech/typescript.svg": {
+    "mtime": 1798035446.2844157,
+    "seen": 1798293479.526075,
+    "ast_hash": "57ba3460613df87de225d6a7156a88c7",
+    "semantic_hash": ""
+  },
+  "assets/tech/vercel.svg": {
+    "mtime": 1798035447.2445354,
+    "seen": 1798293479.526075,
+    "ast_hash": "20f073dcd7c45061b5b24fbb2b92a651",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/arabic-type.jpg": {
+    "mtime": 1797754745.9885335,
+    "seen": 1798293479.526075,
+    "ast_hash": "323cdf11b05ed91f697c9ef19994b67b",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/business-cards.jpg": {
+    "mtime": 1797754746.9012067,
+    "seen": 1798293479.526075,
+    "ast_hash": "f41590df498612ab667b4a2d1fb32c37",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/clear-space.jpg": {
+    "mtime": 1797754745.195127,
+    "seen": 1798293479.526075,
+    "ast_hash": "b1188860bd74617ac989bdfe99188deb",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/colours.jpg": {
+    "mtime": 1797754745.6194851,
+    "seen": 1798293479.526075,
+    "ast_hash": "77ad4c8e61fb9d26b39526f8b6dd261c",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/concept.jpg": {
+    "mtime": 1797754744.1861,
+    "seen": 1798293479.526075,
+    "ast_hash": "7bc2efb298b2d273c176c531599c2167",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/cover.jpg": {
+    "mtime": 1797754744.002382,
+    "seen": 1798293479.526075,
+    "ast_hash": "f46da8d3fc28b562dccf709490777203",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/digital-stamp.jpg": {
+    "mtime": 1797754747.1179483,
+    "seen": 1798293479.526075,
+    "ast_hash": "148ee70f2f4e9c7fe169d2136c9ee2bd",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/latin-type.jpg": {
+    "mtime": 1797754746.2005062,
+    "seen": 1798293479.526075,
+    "ast_hash": "ac429ca1d047857896377defe9b49241",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/letterhead-ar.jpg": {
+    "mtime": 1797754746.5868077,
+    "seen": 1798293479.526075,
+    "ast_hash": "5cfaedaad141803a7aa75b8f809b3117",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/letterhead-en.jpg": {
+    "mtime": 1797754746.733934,
+    "seen": 1798293479.526075,
+    "ast_hash": "76a6e87ac0f5a2b702a7b8e4f676172b",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/logo-navy.jpg": {
+    "mtime": 1797754747.4013083,
+    "seen": 1798293479.526075,
+    "ast_hash": "f3e23f01bfcd1fa84f445fd2fb6c341b",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/logo-versions.jpg": {
+    "mtime": 1797754744.769898,
+    "seen": 1798293479.526075,
+    "ast_hash": "984310c3c647ac4a54c8ed1d6b96aafa",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/misuse.jpg": {
+    "mtime": 1797754745.4353595,
+    "seen": 1798293479.526075,
+    "ast_hash": "f5911cd50c108fbdb6a241b88b564838",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/primary-logo.jpg": {
+    "mtime": 1797754744.5031042,
+    "seen": 1798293479.526075,
+    "ast_hash": "20cac7c37d4539491713085f2780d9f0",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/rules.jpg": {
+    "mtime": 1797754747.2684214,
+    "seen": 1798293479.526075,
+    "ast_hash": "bb2e62c386e6652db1e4fa17b9a63d74",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/support-colours.jpg": {
+    "mtime": 1797754745.7943172,
+    "seen": 1798293479.526075,
+    "ast_hash": "db241be47f81f1a69319f47743675be4",
+    "semantic_hash": ""
+  },
+  "assets/wejdan/type-hierarchy.jpg": {
+    "mtime": 1797754746.3711069,
+    "seen": 1798293479.526075,
+    "ast_hash": "7a914f1885c959a68bf9220d1d0ff7ae",
+    "semantic_hash": ""
+  },
+  "hero_artwork.jpg": {
+    "mtime": 1785991276.049008,
+    "seen": 1798293479.526075,
+    "ast_hash": "be5a89000cc647c3293797e64df124aa",
+    "semantic_hash": ""
+  },
+  "work2.jpg": {
+    "mtime": 1785991622.4238625,
+    "seen": 1798293479.526075,
+    "ast_hash": "abee8b2ecc853586ff93b673053a069e",
+    "semantic_hash": ""
+  },
+  "work3.jpg": {
+    "mtime": 1785991638.5299706,
+    "seen": 1798293479.526075,
+    "ast_hash": "67da78662b8b8858dbde7e8940eb6b1c",
+    "semantic_hash": ""
+  },
+  "\u0644\u0648\u0642\u0648\u0647\u0627\u062a - Copy/\u0625\u0636\u0627\u0641\u0629 \u0646\u0635 \u062a\u0643\u0645\u064a\u0644\u064a \u0642\u0635\u064a\u0631 (1).png": {
+    "mtime": 1786035642.622911,
+    "seen": 1798293479.526075,
+    "ast_hash": "5af1f2ed2a9f3706d1ccbbdadd31626e",
+    "semantic_hash": ""
+  },
+  "\u0644\u0648\u0642\u0648\u0647\u0627\u062a - Copy/\u0627 (1).png": {
+    "mtime": 1786035857.5017436,
+    "seen": 1798293479.526075,
+    "ast_hash": "597671a100fa4e39b1aad1978f564615",
+    "semantic_hash": ""
+  },
+  "\u0644\u0648\u0642\u0648\u0647\u0627\u062a - Copy/\u062f\u0645\u062c \u062d\u0631\u0641 f \u0645\u0639 \u0627\u0644\u0648\u062c\u0647.png": {
+    "mtime": 1786035954.1791127,
+    "seen": 1798293479.526075,
+    "ast_hash": "ef85be9b78c3dc219fe0ac310dfc9cb8",
+    "semantic_hash": ""
+  },
+  "\u0644\u0648\u0642\u0648\u0647\u0627\u062a - Copy/\u0646\u0633\u062e\u0629 \u0645\u0646 \u062f\u0645\u062c \u062d\u0631\u0641 T+P \u0645\u0639 \u0633\u0647\u0645 \u064a\u0634\u064a\u0631 \u0644\u0644\u0645\u0633\u062a\u0642\u0628\u0644 (1).png": {
+    "mtime": 1786035619.4058788,
+    "seen": 1798293479.526075,
+    "ast_hash": "250a8d626e04915d740db387b06cc316",
+    "semantic_hash": ""
+  },
+  "\u0644\u0648\u0642\u0648\u0647\u0627\u062a - Copy/\u0646\u0633\u062e\u0629 \u0645\u0646 \u062f\u0645\u062c \u062d\u0631\u0641 T+P \u0645\u0639 \u0633\u0647\u0645 \u064a\u0634\u064a\u0631 \u0644\u0644\u0645\u0633\u062a\u0642\u0628\u0644.png": {
+    "mtime": 1786035531.7642431,
+    "seen": 1798293479.526075,
+    "ast_hash": "250a8d626e04915d740db387b06cc316",
+    "semantic_hash": ""
+  },
+  "\u0645\u0648\u0642\u0639 \u0645\u062d\u0627\u0645\u0627\u0629/Screenshot 2026-08-12 201039.png": {
+    "mtime": 1786554640.3483407,
+    "seen": 1798293479.526075,
+    "ast_hash": "33e47c55365643901c8f2511b1989465",
+    "semantic_hash": ""
+  },
+  "\u0645\u0648\u0642\u0639 \u0645\u062d\u0627\u0645\u0627\u0629/Screenshot 2026-08-12 201045.png": {
+    "mtime": 1786554645.8751733,
+    "seen": 1798293479.526075,
+    "ast_hash": "14a7b44b8b6bc9f5cdfdd861006758ef",
+    "semantic_hash": ""
+  },
+  "assets/hero/hero-3d.mp4": {
+    "mtime": 1798040571.7910345,
+    "seen": 1798293479.526075,
+    "ast_hash": "01188e88b5e79b1f78e61515e186f6fc",
+    "semantic_hash": ""
+  },
+  "assets/hero/hero-3d.webm": {
+    "mtime": 1798040605.429226,
+    "seen": 1798293479.526075,
+    "ast_hash": "7b73126e4fbe880757238e8d2904e4a9",
+    "semantic_hash": ""
+  },
+  "assets/redbull/showcase.mp4": {
+    "mtime": 1798153039.0916624,
+    "seen": 1798293479.526075,
+    "ast_hash": "f28c7b872a1f1092ef2dc21ac4852c40",
+    "semantic_hash": ""
+  },
+  "service.css": {
+    "mtime": 1798312515.702048,
+    "seen": 1798314084.3370326,
+    "ast_hash": "e88a7af47bd9ba32a4d6bc9e26e51341",
+    "semantic_hash": ""
+  },
+  "services/_template.py": {
+    "mtime": 1798312522.6200545,
+    "seen": 1798314084.3370326,
+    "ast_hash": "37568f28805182efc112f635e7f7f93c",
+    "semantic_hash": ""
+  },
+  "about.html": {
+    "mtime": 1798312523.5091157,
+    "seen": 1798314084.3370326,
+    "ast_hash": "e3bf1f1fbe13ee8d86f82ee7c2ecf938",
+    "semantic_hash": ""
+  },
+  "llms.txt": {
+    "mtime": 1798307303.2925608,
+    "seen": 1798314084.3370326,
+    "ast_hash": "a1c0772ebff70ad747d05c7bdfd75352",
+    "semantic_hash": ""
+  },
+  "services/company-systems-design.html": {
+    "mtime": 1798312523.5241084,
+    "seen": 1798314084.3370326,
+    "ast_hash": "b0ff09d9cdc4f578b3d167abdd2052e8",
+    "semantic_hash": ""
+  },
+  "services/digital-menu-design.html": {
+    "mtime": 1798312523.523109,
+    "seen": 1798314084.3370326,
+    "ast_hash": "a0a9402723a34f28af382b18b3219534",
+    "semantic_hash": ""
+  },
+  "services/index.html": {
+    "mtime": 1798312523.5251086,
+    "seen": 1798314084.3370326,
+    "ast_hash": "0077ede845168c46e1af6edb42bc2eda",
+    "semantic_hash": ""
+  },
+  "services/logo-design-jeddah.html": {
+    "mtime": 1798312523.5172608,
+    "seen": 1798314084.3370326,
+    "ast_hash": "6a59f4b73020c4b627b9bbef4dabfa8e",
+    "semantic_hash": ""
+  }
+}

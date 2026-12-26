@@ -3,3 +3,7 @@ blog/posts.json
 blog/drafts/
 services/_build.py
 services/services.json
+services/_template.py
+graphify-out/
+.claude/
+CLAUDE.md
