@@ -2942,3 +2942,15 @@ body.loading .whatsapp-float { opacity: 0; pointer-events: none; }
 
 .nav-dd > a::after { content: "" !important; display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; margin-inline-start: .45em; vertical-align: middle; }
 @media (max-width: 768px) { .nav-dd > a::after { display: none !important; } }
+
+/* four plans in one row */
+.plan-grid-5 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1180px) { .plan-grid-5 { grid-template-columns: repeat(2, 1fr); } }@media (max-width: 700px) { .plan-grid-5 { grid-template-columns: 1fr; } }
+
+.plan-grid-5 .plan { padding: 2.5rem 1.75rem 2.25rem; }
+.plan-grid-5 .plan-price { flex-wrap: wrap; gap: .3rem .5rem; }
+.plan-grid-5 .plan-price small { white-space: nowrap; }
+.plan-grid-5 .plan-price strong { font-size: 3rem; }
+
+.contact-label { direction: ltr; unicode-bidi: isolate; }

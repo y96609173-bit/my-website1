@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let count = 0;
         
         const updateLoader = () => {
-            const increment = Math.floor(Math.random() * 6) + 3;
+            const increment = Math.floor(Math.random() * 10) + 14;
             count = Math.min(100, count + increment);
             
             const formattedCount = count < 10 ? `0${count}` : `${count}`;
@@ -28,13 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     // Trigger delayed reveals
                     if (typeof startReveals === 'function') {
-                        setTimeout(startReveals, 400);
+                        setTimeout(startReveals, 150);
                     }
-                }, 400);
+                }, 120);
             }
         };
         
-        setTimeout(updateLoader, 300);
+        setTimeout(updateLoader, 60);
     }
 
     // 1. Mobile Navigation Toggle
