@@ -82,6 +82,39 @@ def _qr(n=25, seed=7):
                 cells.append(f'<rect x="{x}" y="{y}" width="1" height="1"/>')
     return f'<svg viewBox="0 0 {n} {n}" fill="currentColor" aria-hidden="true">{"".join(cells)}</svg>'
 
+MENU_THEMES = [
+    dict(k="كافيه مختص", en="SPECIALTY CAFE", name="كوفي لاب", bg="#2b1d15", card="#F3EBDD", ink="#2b1d15", ac="#A8842C",
+         cats=["القهوة", "الباردة", "المخبوزات"], items=[("V60 إثيوبي", "22"), ("لاتيه بالبندق", "19"), ("كرواسون لوز", "16"), ("كولد برو", "18")]),
+    dict(k="مطعم مشويات", en="GRILL HOUSE", name="مشاوي الديرة", bg="#16291f", card="#F4F0E6", ink="#16291f", ac="#8C2F1E",
+         cats=["المشويات", "المقبلات", "الأطباق"], items=[("مشاوي مشكلة", "85"), ("كبدة غنم", "32"), ("أرز بخاري", "24"), ("سلطة فتوش", "18")]),
+    dict(k="مخبز وحلويات", en="BAKERY & SWEETS", name="لمسة سكر", bg="#EBD9D0", card="#FBF5EF", ink="#4a2a27", ac="#B5524A",
+         cats=["الكيك", "الحلا", "المشروبات"], items=[("تشيز كيك التوت", "26"), ("تيراميسو", "24"), ("كوكيز مارشميلو", "12"), ("موكا باردة", "21")]),
+    dict(k="عصيرات ومنعشات", en="JUICE BAR", name="فريش بار", bg="#DDE8D5", card="#F7F9F2", ink="#24401f", ac="#3F7A34",
+         cats=["العصائر", "السموذي", "البولز"], items=[("برتقال طازج", "14"), ("سموذي مانجو", "17"), ("أساي بول", "29"), ("موهيتو ليمون", "15")]),
+    dict(k="برجر وسناكس", en="BURGER JOINT", name="ستاك", bg="#141414", card="#F2EEE6", ink="#141414", ac="#D2641C",
+         cats=["البرجر", "الجوانب", "المشروبات"], items=[("ستاك كلاسيك", "32"), ("دبل تشيز", "41"), ("بطاطس بالجبن", "16"), ("ميلك شيك", "19")]),
+    dict(k="مطعم راقٍ", en="FINE DINING", name="مَرسى", bg="#EFECE6", card="#F7F6F2", ink="#111111", ac="#A8842C",
+         cats=["المقبلات", "الرئيسية", "الحلا"], items=[("كارباتشو", "48"), ("سي باس مشوي", "96"), ("ريزوتو الفطر", "72"), ("كريم بروليه", "34")]),
+]
+
+def menu_phone(t, cls=""):
+    chips = "".join(f'<i class="{"on" if i == 0 else ""}">{c}</i>' for i, c in enumerate(t["cats"]))
+    rows = "".join(f'<li><span>{n}</span><u></u><b>{p}</b></li>' for n, p in t["items"])
+    return (f'<div class="mphone {cls}" style="--mbg:{t["card"]};--mink:{t["ink"]};--mac:{t["ac"]}">'
+            f'<div class="mp-top"><strong>{t["name"]}</strong><span>{t["en"]}</span></div>'
+            f'<div class="mp-chips">{chips}</div><ul>{rows}</ul>'
+            f'<div class="mp-foot"><span>امسح واطلب</span><i></i></div></div>')
+
+def menu_gallery(wa):
+    cards = ""
+    for i, t in enumerate(MENU_THEMES, 1):
+        cards += (f'<a class="mcard" href="{esc(wa)}" target="_blank" rel="noopener" style="--pbg:{t["bg"]}">'
+                  f'<span class="mcard-no mono-tag">{i:02d} · {t["en"]}</span>'
+                  f'{menu_phone(t)}<span class="mcard-t">{t["k"]}<em>اطلب تصميم مثله &larr;</em></span></a>')
+    return ('<section class="svc-section" id="works"><div class="container"><div class="svc-head"><span class="mono-tag">DESIGN EXAMPLES</span>'
+            '<h2>أمثلة تصاميم المنيو</h2><p>تصاميم توضيحية توضح كيف ممكن يطلع منيو مطعمك أو كافيهك، كل واحد بشكل وألوان تناسب نشاطه. الأسماء والأسعار للتجربة فقط.</p></div>'
+            f'<div class="mgrid">{cards}</div></div></section>')
+
 def visual(slug, keys):
     if keys:
         ks = keys[:3]
@@ -91,12 +124,9 @@ def visual(slug, keys):
             f'{"" if i > 1 else HI} decoding="async"></figure>' for i, k in enumerate(ks, 1))
         return f'<div class="svc-visual svc-shots n{len(ks)}">{figs}<span class="svc-cap mono-tag">FROM MY WORK</span></div>'
     if slug == "digital-menu-design":
-        items = [("قهوة مختصة", "18"), ("كرواسون زبدة", "15"), ("تشيز كيك", "24")]
-        rows = "".join(f'<li><span>{a}</span><b>{p} ر.س</b></li>' for a, p in items)
-        return (f'<div class="svc-visual svc-menu"><div class="phone"><div class="phone-top"><strong>اسم المطعم</strong><span>MENU</span></div>'
-                f'<div class="chips"><i class="on">المشروبات</i><i>الحلا</i><i>الوجبات</i></div><ul>{rows}</ul></div>'
-                f'<div class="qrcard">{_qr()}<span>امسح لعرض المنيو</span></div>'
-                f'<span class="svc-cap mono-tag">ILLUSTRATIVE EXAMPLE</span></div>')
+        return ('<div class="svc-visual svc-menus">' + menu_phone(MENU_THEMES[2], "m1") + menu_phone(MENU_THEMES[5], "m3") + menu_phone(MENU_THEMES[0], "m2")
+                + f'<div class="qrcard">{_qr()}<span>امسح لعرض المنيو</span></div>'
+                '<span class="svc-cap mono-tag">ILLUSTRATIVE EXAMPLES</span></div>')
     if slug == "company-systems-design":
         bars = "".join(f'<i style="height:{h}%"></i>' for h in (38, 55, 44, 72, 60, 86, 68))
         rows = "".join(f'<li><span>{a}</span><em>{b}</em><b class="{c}">{d}</b></li>' for a, b, c, d in [
@@ -167,6 +197,8 @@ def page(s, all_s, b):
                  f'<h2>أعمال سابقة</h2><p>مشاريع حقيقية نفذتها، تقدر تفتح كل واحد وتشوف التفاصيل.</p></div>'
                  f'<div class="bento{" is-filtered" if uniform else ""}">{tiles}</div></div></section>'
                  '<script defer src="/works.js"></script>')
+    if slug == "digital-menu-design":
+        works = menu_gallery(wa)
 
     cards = ""
     for name, desc, price in s["plans"]:
@@ -207,7 +239,7 @@ def page(s, all_s, b):
                     <p class="svc-lead">{esc(s['lead'])}</p>
                     <div class="svc-actions">
                         <a class="svc-btn" href="{esc(wa)}" target="_blank" rel="noopener">اطلب عرض سعر <span>&larr;</span></a>
-                        {'<a class="svc-btn ghost" href="#works">شوف الأعمال</a>' if works else '<a class="svc-btn ghost" href="#pricing">شوف السعر</a>' if pricing else ''}
+                        {'<a class="svc-btn ghost" href="#works">' + ('شوف أمثلة التصاميم' if slug == "digital-menu-design" else 'شوف الأعمال') + '</a>' if works else '<a class="svc-btn ghost" href="#pricing">شوف السعر</a>' if pricing else ''}
                     </div>
                 </div>
                 {visual(slug, keys)}

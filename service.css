@@ -1,4 +1,4 @@
-﻿/* Service pages — same language as the home page: bone / concrete / ink / brass, hairlines, Swiss grid, near-sharp radii.
+/* Service pages — same language as the home page: bone / concrete / ink / brass, hairlines, Swiss grid, near-sharp radii.
    Reuses .plan*, .faq-list, .bento* from index.css and works.css. */
 
 body.svc main { padding-top: 85px; }
@@ -213,3 +213,44 @@ body.svc main { padding-top: 85px; }
 .svc-btn, .plan-cta, .svc-other a { min-height: 48px; }
 .svc-points li:hover, .svc-steps li:hover { background: var(--bg-secondary); transition: background-color .25s ease; }
 .svc-btn:focus-visible, .svc-other a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+
+/* menu design examples */
+.mphone { --mbg:#F7F6F2; --mink:#111; --mac:#A8842C; width: 230px; background: var(--mbg); color: var(--mink); border-radius: 28px; padding: 1.25rem 1.05rem 1rem; border: 6px solid #232323; box-shadow: 0 28px 55px -20px rgba(0,0,0,.65); flex: none; }
+.mp-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .8rem; border-bottom: 1px solid color-mix(in srgb, var(--mink) 18%, transparent); }
+.mp-top strong { font-size: 1.15rem; font-weight: 700; }
+.mp-top span { font-family: var(--font-english); font-size: .58rem; letter-spacing: .16em; color: var(--mac); font-weight: 700; }
+.mp-chips { display: flex; gap: .35rem; margin: .8rem 0 .5rem; }
+.mp-chips i { font-style: normal; font-size: .72rem; padding: .28rem .6rem; border: 1px solid color-mix(in srgb, var(--mink) 25%, transparent); }
+.mp-chips i.on { background: var(--mink); color: var(--mbg); border-color: var(--mink); }
+.mphone ul { list-style: none; }
+.mphone li { display: flex; align-items: baseline; gap: .4rem; padding: .62rem 0; font-size: .86rem; font-weight: 500; }
+.mphone li u { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--mink) 35%, transparent); text-decoration: none; transform: translateY(-3px); }
+.mphone li b { color: var(--mac); font-weight: 700; font-family: var(--font-english); }
+.mp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem; padding-top: .7rem; border-top: 1px solid color-mix(in srgb, var(--mink) 18%, transparent); font-size: .7rem; color: color-mix(in srgb, var(--mink) 65%, transparent); }
+.mp-foot i { width: 22px; height: 22px; background: var(--mac); border-radius: 50%; }
+
+.svc-menus { display: flex; align-items: center; justify-content: center; min-height: 480px; padding-inline: 1rem; }
+.svc-menus .mphone { margin-inline: -34px; }
+.svc-menus .m1 { transform: rotate(-6deg) translateY(18px); z-index: 1; }
+.svc-menus .m3 { transform: scale(1.08); z-index: 3; }
+.svc-menus .m2 { transform: rotate(6deg) translateY(18px); z-index: 2; }
+.svc-menus .qrcard { position: absolute; inset-inline-start: -10px; bottom: 18px; z-index: 4; width: 112px; padding: .7rem; }
+
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+.mcard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; padding: 1.6rem 1rem 1.4rem; background: var(--pbg); border-radius: 14px; text-decoration: none; overflow: hidden; transition: transform .35s ease; }
+.mcard:hover { transform: translateY(-4px); }
+.mcard-no { align-self: flex-start; color: rgba(255,255,255,.7) !important; font-size: .62rem !important; }
+.mcard:nth-child(3) .mcard-no, .mcard:nth-child(4) .mcard-no, .mcard:nth-child(6) .mcard-no { color: rgba(17,17,17,.6) !important; }
+.mcard .mphone { width: 215px; transition: transform .35s ease; }
+.mcard:hover .mphone { transform: translateY(-6px); }
+.mcard-t { display: flex; flex-direction: column; align-items: center; gap: .25rem; font-weight: 600; font-size: 1.1rem; color: #fff; }
+.mcard:nth-child(3) .mcard-t, .mcard:nth-child(4) .mcard-t, .mcard:nth-child(6) .mcard-t { color: #111; }
+.mcard-t em { font-style: normal; font-weight: 400; font-size: .82rem; opacity: .75; }
+@media (max-width: 1024px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .mgrid { grid-template-columns: 1fr; } .svc-menus { min-height: 400px; } .svc-menus .mphone { width: 170px; margin-inline: -42px; font-size: .9em; } .svc-menus .qrcard { display: none; } }
+
+.mp-top strong { white-space: nowrap; font-size: 1.05rem; }
+.mp-top span { white-space: nowrap; font-size: .52rem; }
+
+.svc-points span, .svc-block .mono-tag { color: var(--accent-text, #86661D); }
+.svc-section:not(.svc-tint) .svc-head .mono-tag { color: var(--text-secondary); }
