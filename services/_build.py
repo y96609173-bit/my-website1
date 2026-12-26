@@ -6,6 +6,9 @@ spec = importlib.util.spec_from_file_location("blogbuild", ROOT / "blog" / "_bui
 b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
 BASE, WA, esc = b.BASE, b.WA, b.esc
 SVC = ROOT / "services"
+BENTO = {"esnad": "esnad", "mosadaqah": "mosadaqah", "aldhawaher": "aldhawaher", "elite-finance": "wealth-forum",
+         "white-prime": "white-prime", "asasko": "asasko", "rouad-contracting": "alrowad", "park": "park",
+         "ziyad-al-ayadi": "ziad-alayadi", "yousef-clinics": "yousef-clinics", "bronze-minaret": "almanara", "ana-kama": "ana-kama"}
 
 def page(s, all_s):
     url = f"{BASE}/services/{s['slug']}.html"
@@ -25,7 +28,13 @@ def page(s, all_s):
     wa = f"{WA}?text={msg}"
     points = "".join(f"<li>{esc(p)}</li>" for p in s["points"])
     plans = "".join(f"<tr><td><strong>{esc(n)}</strong></td><td>{esc(d)}</td><td>{p} ر.س</td></tr>" for n, d, p in s["plans"])
-    work = "".join(f'<a class="blog-card" href="{h}"><span class="blog-meta">CASE STUDY</span><h2>{esc(l)}</h2><span class="blog-more">شوف دراسة الحالة &larr;</span></a>' for l, h in s["work"])
+    def shot(h, l):
+        img = BENTO.get(h.rsplit("/", 1)[-1].replace(".html", ""))
+        if not img:
+            return ""
+        return f'<img src="/assets/bento/{img}.jpg" alt="{esc(l)}" width="1200" height="543" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:1200/543;object-fit:cover;margin-bottom:12px">'
+    work = "".join(f'<a class="blog-card" href="{h}">{shot(h, l)}<span class="blog-meta">CASE STUDY</span><h2>{esc(l)}</h2><span class="blog-more">شوف دراسة الحالة &larr;</span></a>' for l, h in s["work"])
+    sections = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{esc(t)}</p>" for t in ps) for h, ps in s.get("sections", []))
     faq = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{esc(f['a'])}</p></details>" for f in s["faq"])
     blog = "".join(f'<li><a href="{h}">{esc(l)}</a></li>' for l, h in s["blog"])
     other = "".join(f'<li><a href="/services/{o["slug"]}.html">{esc(o["h1"])}</a></li>' for o in all_s if o["slug"] != s["slug"])
@@ -39,6 +48,7 @@ def page(s, all_s):
                     <span class="blog-meta">SERVICE / {esc(s['slug'].replace('-', ' ').upper())}</span>
                     <h1>{esc(s['h1'])}</h1>
                     <p class="lead">{esc(s['lead'])}</p>
+                    <p class="blog-meta">بقلم <a href="/#about">يوسف باعطية</a>، مصمم ومطور مواقع وهويات بصرية في جدة &middot; آخر تحديث 26 ديسمبر 2026</p>
                 </div>
                 <div class="article-body">
                     <aside class="article-cta" style="margin-top:0">
@@ -48,6 +58,7 @@ def page(s, all_s):
                     </aside>
                     <h2>وش تستلم</h2>
                     <ul>{points}</ul>
+                    {sections}
                     <h2>أعمال حقيقية من تصميمي</h2>
                 </div>
                 <section class="blog-list">{work}</section>
