@@ -28,6 +28,10 @@ def page(s, all_s):
     wa = f"{WA}?text={msg}"
     points = "".join(f"<li>{esc(p)}</li>" for p in s["points"])
     plans = "".join(f"<tr><td><strong>{esc(n)}</strong></td><td>{esc(d)}</td><td>{p} ر.س</td></tr>" for n, d, p in s["plans"])
+    pricing = (f'<h2>الأسعار</h2><p>كل الأسعار "ابتداءً من"، والسعر النهائي يتحدد حسب احتياجك. التفاصيل الكاملة في <a href="/#pricing">صفحة الباقات</a>.</p><table><thead><tr><th>الباقة</th><th>وش فيها</th><th>ابتداءً من</th></tr></thead><tbody>{plans}</tbody></table>'
+               if s["plans"] else '<h2>السعر</h2><p>السعر يتحدد حسب النظام المطلوب، وتستلمه مكتوب قبل ما نبدأ. اكتب لي عن احتياجك على الواتساب.</p>')
+    if not s["plans"]:
+        ld["@graph"][0].pop("offers", None)
     def shot(h, l):
         img = BENTO.get(h.rsplit("/", 1)[-1].replace(".html", ""))
         if not img:
@@ -63,9 +67,7 @@ def page(s, all_s):
                 </div>
                 {'<section class="blog-list">' + work + '</section>' if work else ''}
                 <div class="article-body">
-                    <h2>الأسعار</h2>
-                    <p>كل الأسعار "ابتداءً من"، والسعر النهائي يتحدد حسب احتياجك. التفاصيل الكاملة في <a href="/#pricing">صفحة الباقات</a>.</p>
-                    <table><thead><tr><th>الباقة</th><th>وش فيها</th><th>ابتداءً من</th></tr></thead><tbody>{plans}</tbody></table>
+                    {pricing}
                     <h2>كيف نشتغل</h2>
                     <ol><li><strong>نتكلم عن مشروعك</strong> على الواتساب: نشاطك، جمهورك، ووش تبي من الموقع أو الهوية.</li><li><strong>عرض سعر مكتوب</strong> فيه الصفحات والمدة وجولات التعديل.</li><li><strong>التصميم</strong>: أشاركك الشكل وتعطيني ملاحظاتك.</li><li><strong>التطوير والتسليم</strong>: موقع سريع ومجرب على الجوال، باسمك.</li></ol>
                     <section class="faq"><h2>أسئلة شائعة</h2>{faq}</section>
