@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let count = 0;
         
         const updateLoader = () => {
-            const increment = Math.floor(Math.random() * 4) + 1;
+            const increment = Math.floor(Math.random() * 6) + 3;
             count = Math.min(100, count + increment);
             
             const formattedCount = count < 10 ? `0${count}` : `${count}`;
