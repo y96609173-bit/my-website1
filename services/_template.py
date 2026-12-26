@@ -91,7 +91,7 @@ def visual(slug, keys):
             f'{"" if i > 1 else HI} decoding="async"></figure>' for i, k in enumerate(ks, 1))
         return f'<div class="svc-visual svc-shots n{len(ks)}">{figs}<span class="svc-cap mono-tag">FROM MY WORK</span></div>'
     if slug == "digital-menu-design":
-        items = [("قهوة مختصة", "١٨"), ("كرواسون زبدة", "١٥"), ("تشيز كيك", "٢٤")]
+        items = [("قهوة مختصة", "18"), ("كرواسون زبدة", "15"), ("تشيز كيك", "24")]
         rows = "".join(f'<li><span>{a}</span><b>{p} ر.س</b></li>' for a, p in items)
         return (f'<div class="svc-visual svc-menu"><div class="phone"><div class="phone-top"><strong>اسم المطعم</strong><span>MENU</span></div>'
                 f'<div class="chips"><i class="on">المشروبات</i><i>الحلا</i><i>الوجبات</i></div><ul>{rows}</ul></div>'
@@ -103,8 +103,8 @@ def visual(slug, keys):
             ("طلب #1042", "العميل أ", "ok", "مكتمل"), ("طلب #1043", "العميل ب", "wip", "قيد التنفيذ"), ("طلب #1044", "العميل ج", "new", "جديد")])
         nav = "".join(f'<i class="{"on" if i == 0 else ""}"></i>' for i in range(5))
         return (f'<div class="svc-visual svc-dash"><div class="win"><div class="bar"><u></u><u></u><u></u></div><div class="body">'
-                f'<aside>{nav}</aside><div class="main"><div class="kpis"><div><small>الطلبات</small><strong>١٢٨</strong></div>'
-                f'<div><small>الموظفون</small><strong>٢٤</strong></div><div class="gold"><small>المبيعات</small><strong>٩٢٬٤٠٠</strong></div></div>'
+                f'<aside>{nav}</aside><div class="main"><div class="kpis"><div><small>الطلبات</small><strong>128</strong></div>'
+                f'<div><small>الموظفون</small><strong>24</strong></div><div class="gold"><small>المبيعات</small><strong>92,400</strong></div></div>'
                 f'<div class="chart">{bars}</div><ul>{rows}</ul></div></div></div>'
                 f'<span class="svc-cap mono-tag">ILLUSTRATIVE EXAMPLE — SAMPLE DATA</span></div>')
     return ""
