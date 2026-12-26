@@ -144,7 +144,7 @@ def build_article(p, all_posts):
 
 def build_index(posts):
     url = f"{BASE}/blog/"
-    title = "مدونة يوسف باعطية | تصميم المواقع والهوية البصرية للمشاريع في السعودية"
+    title = "مدونة يوسف باعطية | تصميم المواقع والهوية البصرية"
     desc = "مقالات عملية عن تصميم المواقع والهويات البصرية لأصحاب المشاريع في السعودية: الأسعار، وش يحتاج موقع شركتك، وكيف تجيب عملاء من الإنترنت."
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "مدونة يوسف باعطية", "url": url, "description": desc,
           "inLanguage": "ar", "author": AUTHOR,
