@@ -32,6 +32,8 @@ def page(s, all_s):
                if s["plans"] else '<h2>السعر</h2><p>السعر يتحدد حسب النظام المطلوب، وتستلمه مكتوب قبل ما نبدأ. اكتب لي عن احتياجك على الواتساب.</p>')
     if not s["plans"]:
         ld["@graph"][0].pop("offers", None)
+    DEFAULT_STEPS = [["نتكلم عن مشروعك", "على الواتساب: نشاطك، جمهورك، ووش تبي من الموقع أو الهوية."], ["عرض سعر مكتوب", "فيه الصفحات والمدة وجولات التعديل."], ["التصميم:", "أشاركك الشكل وتعطيني ملاحظاتك."], ["التطوير والتسليم:", "موقع سريع ومجرب على الجوال، باسمك."]]
+    steps = "".join(f"<li><strong>{esc(a)}</strong> {esc(t)}</li>" for a, t in s.get("steps", DEFAULT_STEPS))
     def shot(h, l):
         img = BENTO.get(h.rsplit("/", 1)[-1].replace(".html", ""))
         if not img:
@@ -69,7 +71,7 @@ def page(s, all_s):
                 <div class="article-body">
                     {pricing}
                     <h2>كيف نشتغل</h2>
-                    <ol><li><strong>نتكلم عن مشروعك</strong> على الواتساب: نشاطك، جمهورك، ووش تبي من الموقع أو الهوية.</li><li><strong>عرض سعر مكتوب</strong> فيه الصفحات والمدة وجولات التعديل.</li><li><strong>التصميم</strong>: أشاركك الشكل وتعطيني ملاحظاتك.</li><li><strong>التطوير والتسليم</strong>: موقع سريع ومجرب على الجوال، باسمك.</li></ol>
+                    <ol>{steps}</ol>
                     <section class="faq"><h2>أسئلة شائعة</h2>{faq}</section>
                     <section class="related"><h2>اقرأ أكثر</h2><ul>{blog}</ul></section>
                     <section class="related"><h2>خدمات ثانية</h2><ul>{other}</ul></section>

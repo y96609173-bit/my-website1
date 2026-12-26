@@ -2939,3 +2939,6 @@ body.loading .whatsapp-float { opacity: 0; pointer-events: none; }
     .nav-dd-menu { display: flex !important; flex-direction: column; align-items: flex-end; position: static !important; border: 0 !important; padding: 1rem 0 0 !important; gap: .9rem; min-width: 0 !important; background: transparent !important; }
     .nav-dd-menu a { font-size: 1.3rem !important; font-weight: 500 !important; padding: 0 !important; color: var(--text-secondary) !important; }
 }
+
+.nav-dd > a::after { content: "" !important; display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; margin-inline-start: .45em; vertical-align: middle; }
+@media (max-width: 768px) { .nav-dd > a::after { display: none !important; } }
