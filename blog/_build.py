@@ -53,6 +53,7 @@ def head(title, desc, url, og_type, ld):
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/icon-192.png">
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
     <link rel="canonical" href="{url}">
+    <link rel="alternate" type="application/rss+xml" title="مدونة يوسف باعطية" href="/blog/feed.xml">
     <meta property="og:url" content="{url}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:site_name" content="يوسف باعطية">
@@ -189,6 +190,12 @@ def main():
         lines.append(f"  <url><loc>{BASE}/blog/{p['slug']}.html</loc><lastmod>{p.get('modified', p['date'])}</lastmod><priority>0.7</priority></url>")
     lines.append("</urlset>")
     sm.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    import email.utils, datetime
+    def rfc(d):
+        return email.utils.format_datetime(datetime.datetime.strptime(d, "%Y-%m-%d").replace(hour=9, tzinfo=datetime.timezone(datetime.timedelta(hours=3))))
+    items = "".join(f"<item><title>{esc(p['title'])}</title><link>{BASE}/blog/{p['slug']}.html</link><guid isPermaLink=\"true\">{BASE}/blog/{p['slug']}.html</guid><pubDate>{rfc(p['date'])}</pubDate><description>{esc(p['description'])}</description></item>" for p in posts)
+    feed = f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>مدونة يوسف باعطية</title><link>{BASE}/blog/</link><description>مقالات عملية عن تصميم المواقع والهويات البصرية في السعودية</description><language>ar</language>{items}</channel></rss>\n'
+    (BLOG / "feed.xml").write_text(feed, encoding="utf-8")
     print(f"built {len(posts)} posts")
 
 if __name__ == "__main__":
