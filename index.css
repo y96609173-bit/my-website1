@@ -1789,6 +1789,7 @@ header {
     letter-spacing: 0.1em;
 }
 
+.case-ps-card h3,
 .case-ps-card h4 {
     font-family: var(--font-arabic);
     font-size: 1.35rem;
